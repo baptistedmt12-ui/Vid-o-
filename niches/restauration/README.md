@@ -24,3 +24,13 @@ Et pendant que je ponce la garde, une gravure apparaît sous la rouille. Pas un 
 Le jour où son grand-père s'est fait arrêter.
 Il a serré le couteau contre lui… et il m'a dit : « Maintenant, je sais pourquoi il n'en parlait jamais. »
 Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en commentaire.
+
+## Règles de montage (données par l'utilisateur, 29/11/2026)
+- Montage **visuel uniquement** : son d'origine à son volume, pas de voix, titre ni sous-titres.
+- Résultat **1 min à 1 min 04**, puis **5 à 10 s de rushes non utilisés** à la fin (pour un 2e montage dans TikTok).
+- **1er plan inchangé** (objet rouillé, présentation brève) : c'est ce qui a marché sur TikTok.
+- **Inverser un maximum de plans**, surtout au début (après, l'évolution de l'objet impose l'ordre).
+- **Plans de 5 s maximum** (ex. brossage de la rouille), dynamique ; supprimer les plans répétitifs, peu lisibles ou trop longs.
+- **2-3 plans en miroir** sur la vidéo (jamais sur un texte).
+- Fin : on voit **l'objet terminé**. Qualité max.
+- Exemple de référence : `exemple/montage-utilisateur-couteau-lucas.mp4`. Outil : `videos/014-couteau-scie-rouille/outils/montage.py`.

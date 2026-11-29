@@ -27,7 +27,8 @@ Ce fichier regroupe trois choses :
 | 011 | La maison à l'escalier secret (2 visites fusionnées) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 05 | `Video011` | — | — | — | v1 finale avec voix Chloé (483 crédits), 157 Mo via LFS |
 | 012 | La maison à l'escalier de verre (TikTok + Pinterest, « Marseille 450 000 € ») | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 05 | `Video012` | — | — | — | v1 finale avec voix Chloé, 205 Mo via LFS |
 | 013 | La maison à la cheminée et au basket (3 vidéos, « Nice 390 000 € ») | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 05 | `Video013` | — | — | — | montage v1 sans voix, script à valider |
-| 014 | | 💡 Idée | | | | | | | |
+| 014 | Couteau à dents de scie rouillé (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 02 + 8 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 84 Mo |
+| 015 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
