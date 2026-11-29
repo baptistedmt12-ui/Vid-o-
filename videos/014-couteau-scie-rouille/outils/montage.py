@@ -6,18 +6,19 @@ Usage (depuis la racine du dépôt) : python3 videos/014-couteau-scie-rouille/ou
 import subprocess, json
 D = "videos/014-couteau-scie-rouille"
 SRC = f"{D}/rushes/original/rush.mp4"
-OUT = f"{D}/export/014-v1.mp4"
+OUT = f"{D}/export/014-v2.mp4"
 # (début, fin, miroir, note) — secondes du rush
 PLANS = [
     (0.0, 1.0, False, "1er plan d'origine : couteau rouillé"),
-    (17.0, 19.5, False, "INVERSÉ (avancé) : lame à dents de scie rouillée dans l'étau"),
-    (10.0, 12.5, False, "on retire la garde en cuivre"),
-    (5.2, 7.4, True, "MIROIR : la garde dans l'étau"),
-    (1.0, 2.8, False, "INVERSÉ (reculé) : démontage à la pince"),
+    (3.55, 4.45, False, "INVERSÉ (avancé) : il essaie d'arracher le manche à la main… raté"),
+    (5.2, 7.4, True, "MIROIR : il réessaie dans l'étau… toujours raté"),
+    (1.0, 2.8, False, "INVERSÉ (reculé) : il coupe la petite pièce métallique"),
+    (8.0, 9.6, False, "un coup de cale en bois : le manche part"),
+    (10.0, 12.5, False, "on retire les morceaux de garde"),
+    (17.0, 19.5, False, "la lame nue à dents de scie, rongée par la rouille"),
     (22.0, 24.2, False, "on gratte la rouille"),
     (28.0, 29.4, False, "on prépare le bain"),
     (32.6, 35.1, False, "la lame dans le bain d'électrolyse"),
-    (37.0, 39.0, False, "ça bulle sur les dents"),
     (43.6, 45.6, False, "la lame ressort noire"),
     (46.4, 48.9, True, "MIROIR : brossage dans le bac"),
     (55.2, 57.7, False, "touret"),

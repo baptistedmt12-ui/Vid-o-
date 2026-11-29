@@ -41,3 +41,9 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 3. **Raccourcir** chaque plan à 5 s max, **supprimer** ceux qui ne servent pas.
 → Pour moi : détecter automatiquement tous les cuts (seuil de détection bas + vérification à l'image),
   lister chaque plan (début, fin, contenu), puis construire le montage à partir de cette liste.
+
+## Retours (vidéo 014)
+- Les inversions doivent **garder la logique des gestes** : on ne montre pas le résultat d'une étape avant la tentative
+  (ex. manche déjà retiré avant les essais ratés pour l'enlever).
+- **Éviter les plans trop proches / zoomés** peu lisibles (ex. gros plan de la lame dans l'eau) : montrer seulement
+  quand l'objet entre dans le bain et quand il en ressort.

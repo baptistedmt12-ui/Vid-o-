@@ -2,7 +2,7 @@
 
 - **Statut :** 🔍 Relecture (montage v1 envoyé)
 - **Format :** 9:16 (1080×1920), 30 i/s
-- **Durée :** 70,5 s = **62,0 s de montage** + **8,5 s de rushes non utilisés** à la fin
+- **Durée :** 71,0 s = **62,5 s de montage** + **8,5 s de rushes non utilisés** à la fin
 - **Composition :** pas de Remotion — montage ffmpeg (`outils/montage.py`)
 - **Niche :** restauration (voir `niches/restauration/README.md`)
 
@@ -30,6 +30,11 @@ répétitifs / peu lisibles / trop longs ; 2-3 miroirs ; volume d'origine ; fin 
   Supprimés : plans répétitifs (touret, ponçage), flous, emballage de colle, recherches d'outils. Fin : résultat
   final 4,6 s. Puis 4 rushes non utilisés (8,5 s) : touret, brosse sur la garde, bois du manche, assemblage.
   Volume moyen identique à l'original (−39 / −38 dB). Découpe sans perte plan par plan puis un seul encodage.
+
+- 2026-11-29 — **v2** (`export/014-v2.mp4`, 62,5 s + 8,5 s, 84 Mo) — retours : le début montrait le manche déjà
+  retiré avant les essais ratés. Nouvel ordre logique avec inversions : essai à la main (raté) → essai dans l'étau
+  (raté, miroir) → découpe de la petite pièce métallique → coup de cale, le manche part → retrait de la garde →
+  lame nue. Retiré : gros plan zoomé de la lame dans l'eau (trop proche, inutile). v1 supprimée du dépôt.
 
 ## À faire / retours
 
