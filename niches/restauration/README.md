@@ -34,3 +34,10 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 - **2-3 plans en miroir** sur la vidéo (jamais sur un texte).
 - Fin : on voit **l'objet terminé**. Qualité max.
 - Exemple de référence : `exemple/montage-utilisateur-couteau-lucas.mp4`. Outil : `videos/014-couteau-scie-rouille/outils/montage.py`.
+
+## Technique de l'utilisateur (29/11/2026)
+1. **Couper d'abord tous les plans** à chaque cut d'origine (changement d'outil, de cadrage : brosse → meuleuse…).
+2. Puis **réorganiser** : inverser ceux qui peuvent l'être pour bien mélanger (surtout au début).
+3. **Raccourcir** chaque plan à 5 s max, **supprimer** ceux qui ne servent pas.
+→ Pour moi : détecter automatiquement tous les cuts (seuil de détection bas + vérification à l'image),
+  lister chaque plan (début, fin, contenu), puis construire le montage à partir de cette liste.
