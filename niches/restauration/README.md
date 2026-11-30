@@ -54,3 +54,9 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 - Toujours garder la **progression visuelle** (l'objet doit s'améliorer au fil de la vidéo, jamais l'inverse).
 - Les étapes faites **à part** (garde, manche en bois) peuvent être intercalées pendant le travail sur la lame.
 - **1er plan** : on le garde, mais on le **retravaille** (miroir ou un peu raccourci).
+
+## Stats / retours (30/11/2026)
+- Vidéo 015 publiée à 16h : **3 600 vues**, bon temps de visionnage moyen, puis **disqualifiée** du « Pour toi »
+  (« contenu de faible qualité » + « contenu non original »), comme les 4 vidéos du compte jusqu'ici.
+- Montage et scripts jugés bons par l'utilisateur. Cause probable : vidéos sources déjà très reprises sur TikTok.
+- Piste : changer de compte source (vidéos peu reprises), idéalement avec l'accord du créateur.
