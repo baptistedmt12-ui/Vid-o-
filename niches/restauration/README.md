@@ -47,3 +47,10 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
   (ex. manche déjà retiré avant les essais ratés pour l'enlever).
 - **Éviter les plans trop proches / zoomés** peu lisibles (ex. gros plan de la lame dans l'eau) : montrer seulement
   quand l'objet entre dans le bain et quand il en ressort.
+
+## Retours (vidéo 015)
+- **Inverser un maximum de plans**, surtout des **plans voisins** (les plus faciles à échanger) ; inutile de tout
+  changer ni d'échanger un plan de 10 s avec un de 50 s.
+- Toujours garder la **progression visuelle** (l'objet doit s'améliorer au fil de la vidéo, jamais l'inverse).
+- Les étapes faites **à part** (garde, manche en bois) peuvent être intercalées pendant le travail sur la lame.
+- **1er plan** : on le garde, mais on le **retravaille** (miroir ou un peu raccourci).
