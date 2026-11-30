@@ -34,4 +34,6 @@ Puis : « Essaye de faire en sorte que chaque plan ne dépasse pas 5 s pour un m
 
 ## À faire / retours
 
-- [ ] Retour de l'utilisateur sur la v1
+- *2026-11-30* — Script de voix off 4 blocs calé sur le montage : `script-voix-off.md` (~245 mots pour 64 s).
+
+- [ ] Retour de l'utilisateur sur la v1 et sur le script
