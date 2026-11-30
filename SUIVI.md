@@ -35,7 +35,8 @@ Ce fichier regroupe trois choses :
 | 019 | Le mec dans le coffre | 🔍 Relecture | 9:16 (1080×1920) | 65 s | `Video019` | — | — | — | v1 : voix Maxime, hook n° 7 |
 | 020 | Remettez la bosse ! | 🔍 Relecture | 9:16 (1080×1920) | 61 s | `Video020` | — | — | — | v1 : voix Maxime, hook n° 2 |
 | 021 | Les gamins qui poussent la voiture | 🔍 Relecture | 9:16 (1080×1920) | 61 s | `Video021` | — | — | — | v1 : voix Maxime, hook n° 5 |
-| 022 | | 💡 Idée | | | | | | | |
+| 022 | Nettoyage BMW R 1250 GS Adventure | 🔍 Relecture | 9:16 (1080×1920) | 64 s | `Video022` | 2026-11-30 | — | — | v1 : remontage seul (plans < 5 s), son d'origine, aucun texte |
+| 023 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
