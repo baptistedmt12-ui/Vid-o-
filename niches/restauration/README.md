@@ -60,3 +60,9 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
   (« contenu de faible qualité » + « contenu non original »), comme les 4 vidéos du compte jusqu'ici.
 - Montage et scripts jugés bons par l'utilisateur. Cause probable : vidéos sources déjà très reprises sur TikTok.
 - Piste : changer de compte source (vidéos peu reprises), idéalement avec l'accord du créateur.
+
+## Précision (vidéo 016, gant de baseball)
+- Raccourcir un plan = **garder le passage le plus intéressant / satisfaisant** de la séquence (≤ 5 s), pas coller
+  plein de clips d'1 s. Plans de 3 à 4 s en général.
+- Éviter les plans de la source avec **texte incrusté** (ex. « Before / After »).
+- Gants de baseball : format qui marchait sur un ancien compte de l'utilisateur.
