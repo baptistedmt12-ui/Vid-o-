@@ -66,3 +66,9 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
   plein de clips d'1 s. Plans de 3 à 4 s en général.
 - Éviter les plans de la source avec **texte incrusté** (ex. « Before / After »).
 - Gants de baseball : format qui marchait sur un ancien compte de l'utilisateur.
+
+## Appel à réagir dans les scripts (règle de l'utilisateur, 01/12/2026)
+- **Jamais « dites-moi en commentaire »** : dès que les gens l'entendent, ils swipent (visible sur les courbes de rétention).
+- Formule retenue en fin de Tension 1 : une phrase de doute intégrée à l'histoire, puis **« Dites-moi votre avis. »**,
+  puis on **repart directement** dans l'histoire, sans pause. Ex. :
+  « Beaucoup m'auraient dit que c'était une mauvaise idée… et sur le moment, je le pensais aussi. Dites-moi votre avis. »
