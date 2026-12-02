@@ -72,11 +72,3 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 - Formule retenue en fin de Tension 1 : une phrase de doute intégrée à l'histoire, puis **« Dites-moi votre avis. »**,
   puis on **repart directement** dans l'histoire, sans pause. Ex. :
   « Beaucoup m'auraient dit que c'était une mauvaise idée… et sur le moment, je le pensais aussi. Dites-moi votre avis. »
-
-## Stats vidéo 016 (gant de baseball, publiée à 16h) — 1re vidéo NON disqualifiée du compte
-- 3 800 vues, 57 j'aime, 1 commentaire, 4 favoris ; **17,4 s** de moyenne ; **52 % à 5 s**, **20 % à 30 s**.
-- **Chute de 10 % entre 2 et 3 s** : la 1re phrase (« Une ado m'a apporté ce gant… ») ne fait que décrire ce
-  qu'on voit ; l'intrigue (« Elle ne sait pas qu'il est ici ») arrive trop tard.
-- À appliquer : **ouvrir directement sur l'intrigue** (pas « Un client m'a apporté… ») ; phrases courtes ;
-  pas de bloc d'explications dans la Tension 1 (distiller les infos) ; une relance toutes les ~10 s ;
-  promettre la fin tôt.
