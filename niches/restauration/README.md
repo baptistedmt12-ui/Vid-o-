@@ -72,3 +72,7 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 - Formule retenue en fin de Tension 1 : une phrase de doute intégrée à l'histoire, puis **« Dites-moi votre avis. »**,
   puis on **repart directement** dans l'histoire, sans pause. Ex. :
   « Beaucoup m'auraient dit que c'était une mauvaise idée… et sur le moment, je le pensais aussi. Dites-moi votre avis. »
+
+## Règle (vidéo 018)
+- **Jamais de plan de moins d'1 s** à l'écran (« on dirait un cut raté »). Les sources sont souvent déjà découpées
+  toutes les 1-2 s : détecter leurs coupes et caler chaque extrait **à l'intérieur d'un seul plan de la source**.

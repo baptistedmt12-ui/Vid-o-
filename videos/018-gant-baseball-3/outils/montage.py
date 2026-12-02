@@ -6,41 +6,53 @@ Usage (depuis la racine du dépôt) : python3 videos/018-gant-baseball-3/outils/
 import subprocess, json
 D = "videos/018-gant-baseball-3"
 SRC = f"{D}/rushes/original/rush.mp4"
-OUT = f"{D}/export/018-v1.mp4"
+OUT = f"{D}/export/018-v2.mp4"
 # (début, fin, miroir, note) — secondes du rush
 # Gant de baseball n° 3 (Rawlings) : chaque plan = le meilleur passage de sa séquence ; 6 échanges de plans voisins ;
 # progression : lacets coupés → retirés → savon → séchage → soin → nouvelle pièce → relaçage → résultat.
 # Logo « R » visible : jamais de miroir sur les plans où il apparaît (1er plan raccourci à la place).
 # Plans « Before / After » (texte incrusté) et images noires de la source évités ; fin = gant posé, sans texte.
+# v2 : chaque plan tient dans UN SEUL plan de la source (bornes calées sur les coupes de la source,
+# `coupes-source.txt`) → plus aucun fragment de moins d'1 s, qui faisait « cut raté ».
 PLANS = [
     (0.3, 2.2, False, "1er plan d'origine, RACCOURCI (logo R : pas de miroir)"),
-    (9.0, 12.0, False, "INVERSÉ (avancé) : coupe des lacets"),
-    (4.5, 7.5, False, "INVERSÉ (reculé) : coupe des lacets"),
-    (21.5, 24.5, False, "INVERSÉ (avancé) : les derniers lacets retirés"),
-    (17.0, 20.5, False, "INVERSÉ (reculé) : on tire les vieux lacets"),
-    (26.0, 28.8, False, "le savon"),
-    (37.0, 40.0, True, "INVERSÉ (avancé) + MIROIR : brossage du dos"),
-    (30.0, 33.5, False, "INVERSÉ (reculé) : la mousse sur la paume"),
-    (45.0, 48.0, False, "séchage sur la grille"),
-    (56.0, 59.5, False, "INVERSÉ (avancé) : le soin au pinceau"),
-    (51.0, 53.0, False, "INVERSÉ (reculé) : le pot de soin"),
-    (65.0, 68.0, False, "on fait pénétrer le soin"),
-    (78.0, 80.8, False, "INVERSÉ (avancé) : les bobines de nouveaux lacets"),
-    (72.0, 75.5, False, "INVERSÉ (reculé) : la nouvelle pièce de cuir"),
+    (6.8, 8.7, False, "INVERSÉ (avancé) : coupe des lacets"),
+    (4.33, 5.75, False, "INVERSÉ (reculé) : coupe des lacets"),
+    (11.6, 13.4, False, "coupe des lacets de près"),
+    (19.43, 20.87, False, "INVERSÉ (avancé) : on tire les lacets"),
+    (17.63, 18.87, False, "INVERSÉ (reculé) : on tire les lacets"),
+    (23.6, 24.97, False, "les derniers lacets"),
+    (25.93, 27.53, False, "le savon"),
+    (37.36, 39.67, True, "INVERSÉ (avancé) + MIROIR : la mousse sur le dos"),
+    (28.6, 32.17, False, "INVERSÉ (reculé) : la mousse sur la paume"),
+    (34.13, 35.77, False, "brossage"),
+    (41.63, 43.13, False, "brossage du gant"),
+    (45.1, 48.0, False, "séchage sur la grille"),
+    (55.33, 57.87, False, "INVERSÉ (avancé) : le soin au pinceau"),
+    (50.93, 52.27, False, "INVERSÉ (reculé) : le pot de soin"),
+    (60.46, 63.37, False, "le soin"),
+    (65.36, 68.3, False, "on fait pénétrer le soin"),
+    (77.63, 80.87, False, "INVERSÉ (avancé) : les bobines de nouveaux lacets"),
+    (72.3, 75.4, False, "INVERSÉ (reculé) : la nouvelle pièce de cuir"),
     (81.5, 85.0, True, "MIROIR : début du laçage"),
-    (100.5, 103.5, False, "INVERSÉ (avancé) : la cire dans la paume"),
-    (92.0, 95.0, False, "INVERSÉ (reculé) : le lacet dans la cire"),
-    (107.0, 110.5, False, "laçage à l'aiguille"),
-    (114.0, 117.5, False, "laçage des doigts"),
-    (139.0, 142.5, False, "laçage du filet"),
+    (100.0, 102.67, False, "INVERSÉ (avancé) : la cire dans la paume"),
+    (91.43, 94.97, False, "INVERSÉ (reculé) : le lacet dans la cire"),
+    (102.73, 105.73, False, "on tasse la cire"),
+    (106.0, 109.5, False, "laçage à l'aiguille"),
+    (147.45, 150.8, False, "laçage du filet"),
     (168.35, 170.6, False, "RÉSULTAT FINAL (sans texte incrusté)"),
 ]
-# Rushes non utilisés, ajoutés à la fin (≈ 8,3 s)
+# Rushes non utilisés, ajoutés à la fin (≈ 8,5 s), eux aussi d'un seul tenant
 BONUS = [
-    (12.5, 15.0, False, "bonus : coupe des lacets"),
-    (60.0, 63.0, False, "bonus : le soin"),
-    (119.7, 122.5, False, "bonus : relaçage"),
+    (13.46, 14.74, False, "bonus : coupe des lacets"),
+    (43.2, 45.03, False, "bonus : brossage"),
+    (63.43, 65.3, False, "bonus : le soin"),
+    (75.46, 77.57, False, "bonus : pièce de cuir"),
+    (112.66, 113.74, False, "bonus : laçage"),
 ]
+_coupes = [float(x) for x in open(f"{D}/outils/coupes-source.txt")]
+for a, b, *_ in PLANS + BONUS:
+    assert not [c for c in _coupes if a + 0.02 < c < b - 0.02], ("coupe de la source à l'intérieur d'un plan", a, b)
 seq = PLANS + BONUS
 for a, b, *_ in seq: assert b - a <= 5.0 + 1e-6, (a, b)
 used = sorted((a, b) for a, b, *_ in PLANS)

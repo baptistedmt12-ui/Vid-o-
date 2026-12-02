@@ -22,3 +22,8 @@ Lien WeTransfer avec 5 vidéos, une seule pour nous (le gant) : « fais-moi un m
   coupes de lacets, retrait des lacets, brossage dos / paume, pinceau / pot de soin, bobines / nouvelle pièce,
   cire dans la paume / lacet dans la cire. 2 miroirs (brossage du dos, début du laçage), jamais avec le logo.
   « Before / After » et images noires de la source évités ; fin = gant posé. Bonus 8,3 s.
+- 2026-12-02 — **v2** (`export/018-v2.mp4`, 62,5 s + 8,2 s) : retour « au moment de la mousse, des plans de moins
+  d'1 s, on dirait des cuts mal faits ». Cause : la source est elle-même découpée toutes les 1-2 s ; mes extraits
+  chevauchaient ces coupes et laissaient des bouts de 0,2-0,7 s. Correction : coupes de la source détectées
+  (`outils/coupes-source.txt`) et chaque plan calé à l'intérieur d'un seul plan de la source (vérifié par le script).
+  Mêmes inversions et miroirs. v1 retirée.
