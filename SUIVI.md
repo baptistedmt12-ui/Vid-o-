@@ -30,7 +30,8 @@ Ce fichier regroupe trois choses :
 | 014 | Couteau à dents de scie rouillé (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 02 + 8 s | — (ffmpeg) | — | — | — | montage v2 visuel, son d'origine, 84 Mo |
 | 015 | Grand couteau à garde en laiton (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 02 + 9 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 78 Mo |
 | 016 | Gant de baseball (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 03 + 7,5 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 203 Mo via LFS |
-| 017 | | 💡 Idée | | | | | | | |
+| 017 | Gant de baseball n° 2 (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 04 + 7,5 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 207 Mo via LFS |
+| 018 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
