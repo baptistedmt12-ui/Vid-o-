@@ -74,4 +74,6 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
   autre option « Maxime - Young and Casual » (`5Qfm4RqcAer0xoyWtoHC`). Jamais une voix anglophone.
 - **Ton très dynamique** (c'est du sport) : balises énergiques ([energetic], [excited], [powerful]…),
   points d'exclamation, mots clés en MAJUSCULES, stabilité 0.0 (mode Creative).
+- **Débit rapide** (Nicolas a été jugé trop lent) : balise [fast-paced], pas de points de suspension,
+  `speed: 1.15` ; viser ~1 min 10 pour ~1 800 caractères.
 - Modèle `eleven_v3` avec balises d'émotion, `language_code: fr`, sortie `mp3_44100_128` (le 192 kb/s demande l'offre Creator).
