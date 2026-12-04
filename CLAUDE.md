@@ -59,6 +59,11 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - Ne rien placer dans les zones de l'interface TikTok (voir `videos/README.md`) :
   haut ~280 px, droite au-delà de ~900 px, bas à partir de ~1450 px.
 
+## Effets sonores (retour sur la vidéo 010)
+- **Moins d'effets sonores** : pas un bruitage à chaque animation ni à chaque transition.
+  Les garder pour les moments forts (≈ 1 toutes les 4–6 s au plus), pas de whoosh systématique.
+- **Plus doux** : nettement sous la voix (volume ~0,2–0,3 au lieu de 0,5–0,8).
+
 ## Rendu
 - Aperçu : `npm run dev`
 - Rendu : `npx remotion render <Composition> out/<nom>.mp4`

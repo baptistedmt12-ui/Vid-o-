@@ -37,4 +37,6 @@
 
 ## À faire / retours
 
-- [ ] Retours de l'utilisateur sur la v1
+- [x] Retour v1 (2026-12-04) : « pas mal », mais **trop d'effets sonores, et peut-être trop forts**.
+  On ne change rien sur cette vidéo ; à appliquer dès la prochaine (consigne ajoutée dans `CLAUDE.md`).
+- [ ] Données analytiques TikTok à venir (l'utilisateur les enverra)
