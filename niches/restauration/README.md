@@ -83,6 +83,7 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 
 ## Fin des scripts (constat de l'utilisateur sur les courbes, 04/12/2026)
 - **Pas de question / appel à l'action à la fin** : grosse chute de rétention dès qu'elle arrive (les gens sentent
-  la fin et swipent). Mieux vaut un meilleur taux de visionnage complet que quelques commentaires.
-- **On ne doit pas sentir la fin arriver** : la révélation tombe sur les toutes dernières secondes, la vidéo se
-  coupe juste après (idéalement en bouclant sur le début).
+  la fin et swipent). L'appel bref au milieu (« Dites-moi votre avis ») ne gêne pas, on le garde.
+- **On ne doit pas sentir la fin arriver** : la vidéo **coupe net** sur la dernière phrase.
+- La fin peut **résoudre** l'histoire ou la **laisser en suspens** (les gens commentent d'eux-mêmes), selon l'histoire.
+- Scripts trop courts : il manque ~10 s de voix à chaque fois → viser ≈ 260-280 mots.
