@@ -32,3 +32,6 @@
 
 - [ ] Validation de la voix / des émotions par l'utilisateur
 - [ ] Motion design calé au mot près sur la voix (transcription Whisper)
+- [ ] **Retour 2026-12-04 :** voix v1 (Brian, anglophone) refusée → voix française « Nicolas » (ou « Maxime »),
+  et beaucoup plus de dynamisme. Script v2 prêt : `assets/script-elevenlabs-v2.txt` (stabilité 0.0).
+  En attente de l'identifiant de la voix (la clé API n'a pas le droit `voices_read`).
