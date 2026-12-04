@@ -70,8 +70,10 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
   `-H "xi-api-key: proxy-injected"`. Ne jamais écrire la clé dans un fichier.
 - **Économiser les crédits : une seule génération par demande**, pas d'essais ni de variantes.
   Ne régénérer que si l'utilisateur le demande explicitement.
-- **Voix française native** : par défaut **« Nicolas - Narrator »** (`aQROLel5sQbj1vuIVi6B`, accent parisien) ;
-  autre option « Maxime - Young and Casual » (`5Qfm4RqcAer0xoyWtoHC`). Jamais une voix anglophone.
+- **Voix française native** : par défaut **« Maxime - Young and Casual »** (`5Qfm4RqcAer0xoyWtoHC`) depuis la vidéo 011 ;
+  « Nicolas - Narrator » (`aQROLel5sQbj1vuIVi6B`) jugé trop lent. Jamais une voix anglophone.
+- **Émotions variées selon le sens de chaque phrase** (pas seulement [energetic]) : alerte, amusement, [laughs],
+  [sighs], inquiétude, ironie, inspiration… tout en gardant [fast-paced].
 - **Ton très dynamique** (c'est du sport) : balises énergiques ([energetic], [excited], [powerful]…),
   points d'exclamation, mots clés en MAJUSCULES, stabilité 0.0 (mode Creative).
 - **Débit rapide** (Nicolas a été jugé trop lent) : balise [fast-paced], pas de points de suspension,
