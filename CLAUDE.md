@@ -63,3 +63,9 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - Aperçu : `npm run dev`
 - Rendu : `npx remotion render <Composition> out/<nom>.mp4`
   (dans l'environnement cloud, ajouter `--browser-executable=/opt/pw-browsers/chromium`).
+
+## Voix off ElevenLabs (exigence de l'utilisateur)
+- Clé dans la variable d'environnement `ELEVENLABS_API_KEY` (droits restreints : synthèse uniquement).
+- **Économiser les crédits : une seule génération par demande**, pas d'essais ni de variantes.
+  Ne régénérer que si l'utilisateur le demande explicitement.
+- Modèle `eleven_v3` avec balises d'émotion, `language_code: fr`, sortie `mp3_44100_128` (max de son offre).
