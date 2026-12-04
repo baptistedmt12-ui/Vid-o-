@@ -80,3 +80,9 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 ## Longueur des scripts (retour du 04/12/2026)
 - Les scripts d'environ 210-220 mots sont **un peu trop courts** : viser plus long pour les prochains
   (≈ 250-270 mots, la lecture de l'utilisateur est rapide), en gardant le même format et les relances.
+
+## Fin des scripts (constat de l'utilisateur sur les courbes, 04/12/2026)
+- **Pas de question / appel à l'action à la fin** : grosse chute de rétention dès qu'elle arrive (les gens sentent
+  la fin et swipent). Mieux vaut un meilleur taux de visionnage complet que quelques commentaires.
+- **On ne doit pas sentir la fin arriver** : la révélation tombe sur les toutes dernières secondes, la vidéo se
+  coupe juste après (idéalement en bouclant sur le début).
