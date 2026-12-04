@@ -76,3 +76,7 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
 ## Règle (vidéo 018)
 - **Jamais de plan de moins d'1 s** à l'écran (« on dirait un cut raté »). Les sources sont souvent déjà découpées
   toutes les 1-2 s : détecter leurs coupes et caler chaque extrait **à l'intérieur d'un seul plan de la source**.
+
+## Longueur des scripts (retour du 04/12/2026)
+- Les scripts d'environ 210-220 mots sont **un peu trop courts** : viser plus long pour les prochains
+  (≈ 250-270 mots, la lecture de l'utilisateur est rapide), en gardant le même format et les relances.
