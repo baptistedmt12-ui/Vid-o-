@@ -65,10 +65,13 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
   (dans l'environnement cloud, ajouter `--browser-executable=/opt/pw-browsers/chromium`).
 
 ## Voix off ElevenLabs (exigence de l'utilisateur)
-- Clé dans la variable d'environnement `ELEVENLABS_API_KEY` (droits restreints : synthèse uniquement).
+- Compte ElevenLabs **Starter** (40 000 caractères/mois). La clé est un **secret réseau** de l'environnement
+  pour `api.elevenlabs.io` (en-tête `xi-api-key`), ajouté automatiquement par le proxy : envoyer
+  `-H "xi-api-key: proxy-injected"`. Ne jamais écrire la clé dans un fichier.
 - **Économiser les crédits : une seule génération par demande**, pas d'essais ni de variantes.
   Ne régénérer que si l'utilisateur le demande explicitement.
-- **Voix française native** (ex. « Nicolas », sa préférée, ou « Maxime ») — jamais une voix anglophone.
+- **Voix française native** : par défaut **« Nicolas - Narrator »** (`aQROLel5sQbj1vuIVi6B`, accent parisien) ;
+  autre option « Maxime - Young and Casual » (`5Qfm4RqcAer0xoyWtoHC`). Jamais une voix anglophone.
 - **Ton très dynamique** (c'est du sport) : balises énergiques ([energetic], [excited], [powerful]…),
   points d'exclamation, mots clés en MAJUSCULES, stabilité 0.0 (mode Creative).
-- Modèle `eleven_v3` avec balises d'émotion, `language_code: fr`, sortie `mp3_44100_128` (max de son offre).
+- Modèle `eleven_v3` avec balises d'émotion, `language_code: fr`, sortie `mp3_44100_128` (le 192 kb/s demande l'offre Creator).
