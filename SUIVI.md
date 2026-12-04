@@ -24,7 +24,8 @@ Ce fichier regroupe trois choses :
 | 008 | 5 étapes pour tes premières handstand push-ups (On Air) | 🔍 Relecture | 9:16 (1080×1920) 59,94 i/s | 1 min 02 | `Video008` | — | — | — | v1 : carte étapes + axe des jambes suivi |
 | 009 | Restauration chaussure noire (flammes en ouverture) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 02 | — (coupes ffmpeg) | — | — | — | v1 qualité max envoyée (158 Mo, hors GitHub : envoi LFS coupé par le proxy), modèle = montage bordeaux |
 | 010 | 30 min de marche par jour (jour 1 → jour 30) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 11 | `Video010` | — | — | — | v1 cartoon 100 % code (54 scènes, sons synthétisés), boucle |
-| 011 | | 💡 Idée | | | | | | | |
+| 011 | Les 4 erreurs pour reprendre le sport après 30 ans | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 19 | `Video011` | — | — | — | v1 cartoon, 55 scènes, 12 bruitages doux, boucle |
+| 012 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
