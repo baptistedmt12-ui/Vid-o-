@@ -1,0 +1,34 @@
+# Vidéo 010 — 30 minutes de marche par jour
+
+- **Statut :** ✍️ Voix off
+- **Format :** 9:16 (1080×1920)
+- **Durée visée :** 1 min 34 (durée de la voix off)
+- **Plateforme :** TikTok
+- **Composition Remotion :** — (pas encore)
+
+## Ma demande
+
+> Créer moi un audio avec eleven Labs pour ce script en y ajoutant les émotions nécessaires :
+>
+> Trente minutes de marche par jour. C'est tout ce qu'il faut pour transformer ton corps. […] Parce que tout ce que je viens de te dire commence avec seulement…
+
+(script complet, avec les balises d'émotion : `assets/script-elevenlabs.txt`)
+
+## Fichiers reçus
+
+| Fichier | Dossier | Description |
+|---------|---------|-------------|
+| Script (texte dans la discussion) | `assets/script-elevenlabs.txt` | Script + balises d'émotion ElevenLabs |
+
+## Ce qui a été fait
+
+- *2026-12-04* — Voix off générée avec ElevenLabs : modèle `eleven_v3` (balises d'émotion :
+  intrigue, chuchotement, suspense, énergie sur chaque « Jour… », chaleur, ton affirmé sur la fin),
+  voix « Brian » (`nPczCjzI2devNBz1zQrb`), langue `fr`, stabilité 0,5.
+  Fichier : `rushes/voix-off-v1.mp3` (1 min 34, MP3 44,1 kHz 128 kb/s — maximum de l'offre ElevenLabs actuelle).
+  La fin « commence avec seulement… » reboucle sur « Trente minutes de marche par jour » (boucle TikTok).
+
+## À faire / retours
+
+- [ ] Validation de la voix / des émotions par l'utilisateur
+- [ ] Motion design calé au mot près sur la voix (transcription Whisper)
