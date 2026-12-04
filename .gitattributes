@@ -10,3 +10,4 @@ videos/013-maison-cheminee-basket/export/013-v1-montage.mp4 filter=lfs diff=lfs 
 videos/016-gant-baseball/export/016-v1.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/017-gant-baseball-2/export/017-v1.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/018-gant-baseball-3/export/018-v2.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/019-gant-baseball-noir/export/019-v1.mp4 filter=lfs diff=lfs merge=lfs -text

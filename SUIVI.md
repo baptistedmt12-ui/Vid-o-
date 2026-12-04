@@ -32,7 +32,8 @@ Ce fichier regroupe trois choses :
 | 016 | Gant de baseball (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 03 + 7,5 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 203 Mo via LFS |
 | 017 | Gant de baseball n° 2 (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 04 + 7,5 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 207 Mo via LFS |
 | 018 | Gant de baseball n° 3, Rawlings (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 04 + 8 s | — (ffmpeg) | — | — | — | montage v2 visuel (plus de plans < 1 s), 206 Mo via LFS |
-| 019 | | 💡 Idée | | | | | | | |
+| 019 | Gant de baseball noir Wilson (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 01 + 8,5 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 198 Mo via LFS |
+| 020 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
