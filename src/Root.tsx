@@ -17,6 +17,7 @@ import { FPS as FPS007, TOTAL_FRAMES as TOTAL007 } from "./videos/007-inox-muscu
 import { Video008, FPS as FPS008, TOTAL_FRAMES as TOTAL008 } from "./videos/008-axe-jambes/Video008";
 import { Video010, FPS as FPS010, TOTAL_FRAMES as TOTAL010 } from "./videos/010-marche-30-jours/Video010";
 import { Video011, FPS as FPS011, TOTAL_FRAMES as TOTAL011 } from "./videos/011-quatre-erreurs/Video011";
+import { Video012, FPS as FPS012, TOTAL_FRAMES as TOTAL012 } from "./videos/012-test-assis-debout/Video012";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -98,6 +99,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition id="Video011" component={Video011} durationInFrames={TOTAL011} fps={FPS011} width={1080} height={1920} />
+      <Composition id="Video012" component={Video012} durationInFrames={TOTAL012} fps={FPS012} width={1080} height={1920} />
     </>
   );
 };

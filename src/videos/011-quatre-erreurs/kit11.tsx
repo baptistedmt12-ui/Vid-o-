@@ -64,7 +64,7 @@ const limb = (pts: [number, number][], col: string, w: number) => {
 };
 
 /** Bonhomme articulé (même style que Guy) à partir d'une pose. */
-export const Body: React.FC<{ pose: Pose; x: number; y: number; s?: number; shirt?: string; mood?: Mood; flip?: boolean; cap?: boolean }> = ({
+export const Body: React.FC<{ pose: Pose; x: number; y: number; s?: number; shirt?: string; mood?: Mood; flip?: boolean; cap?: boolean; hair?: string }> = ({
   pose,
   x,
   y,
@@ -73,6 +73,7 @@ export const Body: React.FC<{ pose: Pose; x: number; y: number; s?: number; shir
   mood = "happy",
   flip = false,
   cap = false,
+  hair = "#5B3A29",
 }) => {
   const p = pose;
   const [hx, hy] = p.head;
@@ -91,7 +92,7 @@ export const Body: React.FC<{ pose: Pose; x: number; y: number; s?: number; shir
       <circle cx={hx} cy={hy} r={60} fill={C.skin} stroke={INK} strokeWidth={9} />
       <path
         d={`M${hx - 58} ${hy - 18} Q${hx - 48} ${hy - 78} ${hx} ${hy - 68} Q${hx + 48} ${hy - 78} ${hx + 58} ${hy - 18} Q${hx + 36} ${hy - 46} ${hx} ${hy - 40} Q${hx - 36} ${hy - 46} ${hx - 58} ${hy - 18} Z`}
-        fill="#5B3A29"
+        fill={hair}
         stroke={INK}
         strokeWidth={7}
         strokeLinejoin="round"
