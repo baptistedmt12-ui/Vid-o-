@@ -34,7 +34,8 @@ Ce fichier regroupe trois choses :
 | 018 | Gant de baseball n° 3, Rawlings (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 04 + 8 s | — (ffmpeg) | — | — | — | montage v2 visuel (plus de plans < 1 s), 206 Mo via LFS |
 | 019 | Gant de baseball noir Wilson (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 01 + 8,5 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 198 Mo via LFS |
 | 020 | Gant noir lacets verts, ouverture gant jeté (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 03 + 8 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 199 Mo via LFS |
-| 021 | | 💡 Idée | | | | | | | |
+| 021 | Gant turquoise Rawlings (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 03 + 9 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 212 Mo via LFS |
+| 022 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
