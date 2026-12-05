@@ -73,9 +73,12 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - **Voix française native** : par défaut **« Maxime - Young and Casual »** (`5Qfm4RqcAer0xoyWtoHC`) depuis la vidéo 011 ;
   « Nicolas - Narrator » (`aQROLel5sQbj1vuIVi6B`) jugé trop lent. Jamais une voix anglophone.
 - **Émotions variées selon le sens de chaque phrase** (pas seulement [energetic]) : alerte, amusement, [laughs],
-  [sighs], inquiétude, ironie, inspiration… tout en gardant [fast-paced].
+  [sighs], inquiétude, ironie, inspiration… Un seul bloc donne un ton trop uniforme (« ennuyant », retour vidéos 010-011) :
+  **découper le script en ~8 passages** (fichier `assets/segments-elevenlabs.json`), chacun avec son émotion et sa
+  vitesse (0,95 à 1,2), générés une fois chacun (même coût), puis recollés avec ffmpeg (blancs retirés, pauses
+  0,25 à 0,55 s) → `rushes/voix-off-vX.wav` (montage) + `.mp3` 320 kb/s (écoute). Voir la vidéo 012.
 - **Ton très dynamique** (c'est du sport) : balises énergiques ([energetic], [excited], [powerful]…),
   points d'exclamation, mots clés en MAJUSCULES, stabilité 0.0 (mode Creative).
-- **Débit rapide** (Nicolas a été jugé trop lent) : balise [fast-paced], pas de points de suspension,
-  `speed: 1.15` ; viser ~1 min 10 pour ~1 800 caractères.
+- **Débit rapide** (Nicolas a été jugé trop lent) : pas de points de suspension, vitesse ~1,15 en moyenne,
+  mais **varier le rythme** (passages rapides pour les listes, plus lents pour le suspense).
 - Modèle `eleven_v3` avec balises d'émotion, `language_code: fr`, sortie `mp3_44100_128` (le 192 kb/s demande l'offre Creator).

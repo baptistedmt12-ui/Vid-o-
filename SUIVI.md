@@ -25,7 +25,8 @@ Ce fichier regroupe trois choses :
 | 009 | Restauration chaussure noire (flammes en ouverture) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 02 | — (coupes ffmpeg) | — | — | — | v1 qualité max envoyée (158 Mo, hors GitHub : envoi LFS coupé par le proxy), modèle = montage bordeaux |
 | 010 | 30 minutes de marche par jour (jour 1 → jour 30) | ✍️ Voix off | 9:16 (1080×1920) | 1 min 11 | — | — | — | — | voix off v3 ElevenLabs (Maxime, rapide) |
 | 011 | 4 erreurs quand on reprend le sport après 30 ans | ✍️ Voix off | 9:16 (1080×1920) | 1 min 19 | — | — | — | — | voix off v1 ElevenLabs (Maxime, émotions) |
-| 012 | | 💡 Idée | | | | | | | |
+| 012 | Le test assis-debout (espérance de vie) | ✍️ Voix off | 9:16 (1080×1920) | 1 min 08 | — | — | — | — | voix off v1 ElevenLabs (Maxime, 8 passages, émotions variées) |
+| 013 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
