@@ -485,6 +485,50 @@ const BEATS: Beat[] = [
 
 type BeatX = Beat;
 
+// ------------------------------------------------------------- mixage des bruitages
+// Les bruitages restent toujours sous la voix : 3 niveaux (fort = moments clés, moyen, doux),
+// baissés encore quand la voix parle, et variantes qui tournent pour ne pas répéter le même son.
+
+/** Gain qui ramène chaque son au même volume perçu (moyenne -15 dB). */
+const GAIN: Record<string, number> = { beep: 0.403, blink: 0.501, boing: 0.617, boing2: 0.661, ding: 1.072, ding2: 1.023, honk: 0.327, impact: 0.841, pop: 0.776, pop2: 0.776, pop3: 0.733, slide: 0.372, sparkle: 0.804, swish: 0.282, thump: 0.804, tick: 1.5, tick2: 1.5, whoosh: 1.445, whoosh2: 1.189 };
+const TIER = { fort: 0.5, moyen: 0.25, doux: 0.12 };
+type Tier = keyof typeof TIER;
+/** Passages où la voix parle (transcription). */
+const SPEECH: [number, number][] = [[0.00,7.12],[7.46,8.64],[8.98,14.48],[14.82,31.40],[31.84,32.36],[32.68,34.48],[34.86,42.12],[42.50,44.46],[44.88,49.58],[49.94,57.80],[58.48,60.60],[61.06,61.98],[62.34,68.08],[68.46,73.46],[73.92,75.34]];
+const speaking = (t: number) => SPEECH.some(([a, b]) => t >= a - 0.05 && t <= b + 0.05);
+const vol = (n: string, level: number, t: number, duck: boolean) => (GAIN[n] ?? 1) * level * (duck && speaking(t) ? 0.65 : 1);
+
+const VARIANTS: Record<string, string[]> = {
+  pop: ["pop", "pop2", "pop3"],
+  tick: ["tick", "tick2"],
+  boing: ["boing", "boing2"],
+  whoosh: ["whoosh", "whoosh2"],
+};
+const used: Record<string, number> = {};
+const pick = (n: string) => {
+  const v = VARIANTS[n];
+  if (!v) return n;
+  used[n] = (used[n] ?? 0) + 1;
+  return v[used[n] % v.length];
+};
+
+const SFX_LIST = BEATS.flatMap((b) =>
+  (b.sfx ?? []).map(([o, n, v = 0.5]) => {
+    const tier: Tier = v >= 0.6 ? "fort" : v >= 0.45 ? "moyen" : "doux";
+    let name = pick(n);
+    if (n === "impact" && tier !== "fort") name = "thump";
+    if (n === "ding" && tier === "doux") name = "ding2";
+    if (n === "honk" && tier === "doux") name = "beep";
+    return { t: b.t + o, n: name, tier };
+  }),
+);
+
+/** Petit souffle de transition, seulement quand le plan n'a pas déjà son propre son au début. */
+const TRANS_SOUNDS = ["whoosh2", "pop3", "whoosh", "swish", "pop2"];
+const TRANSITIONS = BEATS.flatMap((b, i) =>
+  i === 0 || (b.sfx ?? []).some(([o]) => o < 0.4) ? [] : [{ t: b.t, n: TRANS_SOUNDS[i % TRANS_SOUNDS.length] }],
+);
+
 const STEPS = [8.98, 14.82, 23.72, 34.86, 42.5, 49.94, 56.28];
 
 // ------------------------------------------------------------- transitions
@@ -578,19 +622,15 @@ export const Video010: React.FC = () => (
 
     <Audio src={staticFile("010-voix-off-cartoon/rushes/voix-off-v1.mp3")} />
     <Audio src={A("musique.wav")} volume={0.13} />
-    {BEATS.map((b, i) =>
-      i === 0 ? null : (
-        <Sequence key={"w" + i} from={sec(b.t) - 3} durationInFrames={20} name="whoosh">
-          <Audio src={A(i % 2 ? "whoosh.wav" : "pop.wav")} volume={i % 2 ? 0.22 : 0.3} />
-        </Sequence>
-      ),
-    )}
-    {BEATS.flatMap((b, i) =>
-      (b.sfx ?? []).map(([o, n, v], j) => (
-        <Sequence key={`s${i}-${j}`} from={Math.max(0, sec(b.t + o))} durationInFrames={sec(1.6)} name={n}>
-          <Audio src={A(`${n}.wav`)} volume={v ?? 0.5} />
-        </Sequence>
-      )),
-    )}
+    {TRANSITIONS.map(({ t, n }, k) => (
+      <Sequence key={"w" + k} from={Math.max(0, sec(t) - 3)} durationInFrames={20} name={n}>
+        <Audio src={A(`${n}.wav`)} volume={(f) => vol(n, TIER.doux * 0.8, t + f / FPS, true)} />
+      </Sequence>
+    ))}
+    {SFX_LIST.map(({ t, n, tier }, k) => (
+      <Sequence key={"s" + k} from={Math.max(0, sec(t))} durationInFrames={sec(1.6)} name={`${n} (${tier})`}>
+        <Audio src={A(`${n}.wav`)} volume={(f) => vol(n, TIER[tier], t + f / FPS, tier !== "fort")} />
+      </Sequence>
+    ))}
   </AbsoluteFill>
 );

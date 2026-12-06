@@ -1,6 +1,7 @@
 """Musique et bruitages cartoon de la vidéo 010, entièrement synthétisés (numpy, aucune banque de sons).
 Usage : python3 sons.py <dossier_sortie> <durée_s>"""
 import sys, wave, numpy as np
+ONLY_SFX = len(sys.argv) > 3
 SR = 48000
 out, DUR = sys.argv[1], float(sys.argv[2])
 rng = np.random.default_rng(10)
@@ -59,6 +60,29 @@ save("sparkle", spark)
 d = 0.5; tt = t(d)
 save("blink", (np.sign(np.sin(2*np.pi*1000*tt))*0.3) * ((tt % 0.25) < 0.04))
 
+# --- variantes (pour ne pas entendre toujours le même son) ---
+d = 0.10; save("pop2", sweep(1300, 500, d, 0.5) * env(int(SR*d), 0.001, 0.025))
+d = 0.14; save("pop3", sweep(600, 180, d, 0.6) * env(int(SR*d), 0.001, 0.04))
+d = 0.3; tt = t(d)
+n = rng.standard_normal(int(SR*d)); w2 = np.zeros_like(n); acc = 0
+for i in range(len(n)):
+    k = 0.05 + 0.5 * (i / len(n)) ** 2
+    acc += k * (n[i] - acc); w2[i] = acc
+save("whoosh2", w2 * np.sin(np.pi * tt / d) ** 3)
+d = 0.4; tt = t(d)
+save("swish", sweep(300, 900, d, 0.7) * np.sin(np.pi * tt / d) ** 2 * 0.4 + 0.3 * w2[:len(tt)] if len(w2) >= len(tt) else sweep(300, 900, d))
+d = 1.0; tt = t(d)
+save("ding2", sum(a*np.sin(2*np.pi*f*tt)*np.exp(-tt*k) for f,a,k in [(1047,1,3.5),(2093,.35,6),(1568,.3,4.5)]) * np.minimum(1, tt/0.002))
+d = 0.5; tt = t(d)
+save("boing2", np.sin(2*np.pi*np.cumsum(330 + 160*np.sin(2*np.pi*18*tt)*np.exp(-tt*6))/SR) * env(len(tt), 0.002, 0.18))
+d = 0.07; save("tick2", lp(rng.standard_normal(int(SR*d)), 0.35) * env(int(SR*d), 0.0005, 0.01))
+d = 0.3; tt = t(d)
+save("thump", np.sin(2*np.pi*np.cumsum(90*np.exp(-tt*7)+40)/SR) * env(len(tt), 0.001, 0.07))
+d = 0.22; tt = t(d)
+beep = lp(sum(np.sign(np.sin(2*np.pi*f*tt))*0.5 for f in (440, 554)), 0.08)
+save("beep", beep * np.minimum(1, tt/0.01) * np.minimum(1, (d-tt)/0.03))
+
+if ONLY_SFX: sys.exit(0)
 # --- musique (110 BPM, Do majeur, I–V–vi–IV) ---
 BPM = 110; beat = 60 / BPM; N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
