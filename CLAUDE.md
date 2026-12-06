@@ -76,7 +76,8 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
   [sighs], inquiétude, ironie, inspiration… Un seul bloc donne un ton trop uniforme (« ennuyant », retour vidéos 010-011) :
   **découper le script en ~8 passages** (fichier `assets/segments-elevenlabs.json`), chacun avec son émotion et sa
   vitesse (0,95 à 1,2), générés une fois chacun (même coût), puis recollés avec ffmpeg (blancs retirés, pauses
-  0,25 à 0,55 s) → `rushes/voix-off-vX.wav` (montage) + `.mp3` 320 kb/s (écoute). Voir la vidéo 012.
+  0,25 à 0,55 s) → `rushes/voix-off-vX.wav` (montage) + `.mp3` 320 kb/s (écoute).
+  Script tout fait : `python3 scripts/voix-off-elevenlabs.py videos/NNN-nom v1` (ne regénère pas un passage existant).
 - **Ton très dynamique** (c'est du sport) : balises énergiques ([energetic], [excited], [powerful]…),
   points d'exclamation, mots clés en MAJUSCULES, stabilité 0.0 (mode Creative).
 - **Débit rapide** (Nicolas a été jugé trop lent) : pas de points de suspension, vitesse ~1,15 en moyenne,
