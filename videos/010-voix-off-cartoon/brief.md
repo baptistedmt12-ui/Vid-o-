@@ -34,10 +34,21 @@
     (`scripts/sons.py`), aucune banque de sons.
   - Polices : Luckiest Guy (titres) et Fredoka (étiquettes). Rien dans les zones de l'interface TikTok.
 
+- *2026-12-06* — v2 (`export/010-v2.mp4`) : retour « trop de bruitages, tous assez forts, dérangeant » →
+  - 3 niveaux de volume, tous sous la voix : **fort** (cartes Étape, STOP, choc du début, cible ; 9 sons),
+    **moyen** (validations, déclics ; 23 sons), **doux** (pops, tics, souffles ; 54 sons).
+  - Chaque son ramené au même volume perçu avant d'appliquer son niveau (le klaxon et le sifflet étaient trop présents).
+  - Bruitages baissés automatiquement pendant que la voix parle (sauf les « forts »).
+  - Variantes pour ne pas répéter le même son : 3 pops, 2 tics, 2 boings, 2 souffles, ding grave, bip doux, choc sourd.
+  - Souffle de transition seulement quand le plan n'a pas déjà son propre son (beaucoup moins de doublons).
+  - Volume global : -15 LUFS en v1 → -17,3 LUFS (la voix domine).
+
 ## À faire / retours
 
-- [ ] Retours de l'utilisateur sur la v1
+- [x] Retours sur la v1 : bruitages trop forts / trop nombreux → corrigé en v2
+- [ ] Retours de l'utilisateur sur la v2
 
 ## Exports
 
 - `export/010-v1.mp4` — 1 min 15, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 57 Mo.
+- `export/010-v2.mp4` — idem, mixage des bruitages revu, 57 Mo.
