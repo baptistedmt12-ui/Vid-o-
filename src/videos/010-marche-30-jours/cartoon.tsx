@@ -32,7 +32,7 @@ export const CY = 860;
 
 // ---------------------------------------------------------------- Scène & temps
 
-const Ctx = createContext({ from: 0 });
+export const Ctx = createContext({ from: 0 });
 
 /** Frame locale de la scène + outils de temps en secondes du rush. */
 export const useS = () => {
