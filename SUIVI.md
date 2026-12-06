@@ -35,7 +35,8 @@ Ce fichier regroupe trois choses :
 | 019 | Gant de baseball noir Wilson (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 01 + 8,5 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 198 Mo via LFS |
 | 020 | Gant noir lacets verts, ouverture gant jeté (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 03 + 8 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 199 Mo via LFS |
 | 021 | Gant turquoise Rawlings (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 03 + 9 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 212 Mo via LFS |
-| 022 | | 💡 Idée | | | | | | | |
+| 022 | Gant de receveur Wilson A2000 (restauration) | 🔍 Relecture | 9:16 (720p→1080p) 30 i/s | 1 min 02 + 7 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 128 Mo via LFS |
+| 023 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
