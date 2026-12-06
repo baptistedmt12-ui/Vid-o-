@@ -63,3 +63,17 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - Aperçu : `npm run dev`
 - Rendu : `npx remotion render <Composition> out/<nom>.mp4`
   (dans l'environnement cloud, ajouter `--browser-executable=/opt/pw-browsers/chromium`).
+
+## Voix off ElevenLabs (exigence de l'utilisateur)
+- L'utilisateur veut **beaucoup de dynamisme et beaucoup d'émotion** dans la voix : jamais une lecture neutre ou posée.
+  (Retour sur la 010 : « pas mal, mais il faut vraiment beaucoup plus de dynamisme et d'émotion ».)
+- Modèle **Eleven v3** (`eleven_v3`, `language_code: fr`), voix française (Maxime `5Qfm4RqcAer0xoyWtoHC` par défaut).
+- Réglage **stability = 0.0 (« Creative »)** pour un maximum d'expressivité (0.5 était trop sage).
+- Baliser **chaque phrase ou presque** avec une émotion forte et variée : `[excited]`, `[enthusiastic]`,
+  `[shouting]` (ponctuel), `[laughs]`, `[surprised]`, `[dramatic]`, `[whispers]`, `[suspenseful]`, `[amazed]`…
+  Contrastes marqués : chuchotement → explosion d'énergie, suspense → révélation.
+- Renforcer à l'écrit : points d'exclamation, MAJUSCULES sur les mots clés, points de suspension pour le suspense.
+  Ne pas changer le sens du script de l'utilisateur.
+- Après génération, vérifier par transcription (ElevenLabs Scribe `scribe_v1`) qu'aucune balise n'est lue à voix haute,
+  et garder la transcription horodatée dans `assets/` pour caler les graphiques.
+- Offre Starter : MP3 128 kb/s maximum (192 kb/s et PCM refusés).
