@@ -37,3 +37,7 @@
 ## À faire / retours
 
 - [ ] Retours de l'utilisateur sur la v1
+
+## Exports
+
+- `export/010-v1.mp4` — 1 min 15, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 57 Mo.
