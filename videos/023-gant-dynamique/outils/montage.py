@@ -6,39 +6,43 @@ Usage (depuis la racine du dépôt) : python3 videos/023-gant-dynamique/outils/m
 import subprocess, os, tempfile
 D = "videos/023-gant-dynamique"
 SRC = f"{D}/rushes/original/rush.mp4"
-OUT = f"{D}/export/023-v1.mp4"
-L = 0.73  # vitesse des plans calmes
+OUT = f"{D}/export/023-v2.mp4"
+L = 0.65  # vitesse des plans calmes, seulement APRÈS les 20 premières secondes
+R = 0.9   # passages rapides après 20 s (à peine ralentis)
+# v2 : les 20 premières secondes sont 100 % à vitesse normale, plans courts, passages les plus rapides d'abord.
 # (début, fin, miroir, vitesse, note) — secondes de la source
 PLANS = [
     (0.5, 2.0, False, 1.0, "1er plan d'origine"),
-    (2.06, 5.07, False, L, "présentation du gant"),
-    (7.23, 8.04, False, L, "INVERSÉ (avancé) : première coupe"),
-    (5.96, 7.17, False, L, "INVERSÉ (reculé) : coupe des lacets"),
-    (8.07, 12.17, False, 1.0, "SÉQUENCE rapide : on coupe tous les lacets"),
-    (14.2, 17.54, False, L, "INVERSÉ (avancé) : on gratte"),
-    (12.23, 14.14, False, L, "INVERSÉ (reculé) : le produit"),
-    (18.96, 20.9, False, L, "INVERSÉ (avancé) : le pot"),
-    (17.6, 18.9, False, L, "INVERSÉ (reculé) : on essuie"),
-    (23.63, 25.64, True, L, "INVERSÉ (avancé) + MIROIR : on fait pénétrer"),
-    (20.96, 23.54, False, L, "INVERSÉ (reculé) : on frotte"),
-    (27.76, 29.87, False, 1.0, "SÉQUENCE rapide : premiers lacets"),
+    (8.07, 12.17, False, 1.0, "INVERSÉ (avancé) : SÉQUENCE rapide, on coupe tous les lacets"),
+    (5.96, 7.17, False, 1.0, "INVERSÉ (reculé) : coupe des lacets"),
+    (14.2, 16.4, False, 1.0, "INVERSÉ (avancé) : on gratte"),
+    (12.23, 13.5, False, 1.0, "INVERSÉ (reculé) : le produit"),
+    (16.43, 17.54, True, 1.0, "MIROIR : on gratte"),
+    (18.96, 20.2, False, 1.0, "INVERSÉ (avancé) : le pot"),
+    (17.6, 18.9, False, 1.0, "INVERSÉ (reculé) : on essuie"),
+    (23.63, 25.0, True, 1.0, "INVERSÉ (avancé) + MIROIR : on fait pénétrer"),
+    (20.96, 22.5, False, 1.0, "INVERSÉ (reculé) : on frotte"),
+    (22.5, 23.54, False, 1.0, "on frotte"),
+    (27.76, 29.87, False, 1.0, "INVERSÉ (avancé) : SÉQUENCE rapide, premiers lacets"),
+    (25.7, 27.7, False, 1.0, "INVERSÉ (reculé) : les lacets turquoise"),
+    # après 20 s : un peu plus posé
     (31.93, 32.87, False, L, "INVERSÉ (avancé) : la doublure"),
     (29.93, 31.87, False, L, "INVERSÉ (reculé) : la colle"),
     (32.93, 34.7, False, L, "la doublure collée"),
-    (34.76, 39.37, True, 1.0, "SÉQUENCE rapide + MIROIR : laçage des doigts"),
+    (34.76, 39.37, True, R, "SÉQUENCE rapide + MIROIR : laçage des doigts"),
     (40.46, 41.97, False, L, "INVERSÉ (avancé) : laçage"),
     (39.43, 40.4, False, L, "INVERSÉ (reculé) : laçage"),
     (42.03, 43.8, False, L, "laçage du filet"),
-    (48.06, 50.3, False, 1.0, "INVERSÉ (avancé) : SÉQUENCE rapide, laçage"),
+    (43.86, 45.77, False, R, "SÉQUENCE rapide : laçage"),
+    (48.06, 50.3, False, R, "INVERSÉ (avancé) : SÉQUENCE rapide, laçage"),
     (45.83, 48.0, False, L, "INVERSÉ (reculé) : laçage du pouce"),
+    (50.4, 52.97, False, L, "laçage"),
     (53.0, 55.3, False, L, "derniers lacets"),
-    (55.33, 58.3, False, 0.9, "RÉSULTAT FINAL"),
+    (55.33, 58.3, False, 0.8, "RÉSULTAT FINAL"),
 ]
-# Rushes non utilisés, ajoutés à la fin, vitesse normale
+# Seul passage non utilisé (la source est trop courte pour 5 s de bonus)
 BONUS = [
-    (25.7, 27.7, False, 1.0, "bonus : les lacets turquoise"),
-    (43.86, 45.77, False, 1.0, "bonus : laçage"),
-    (50.4, 52.97, False, 1.0, "bonus : laçage"),
+    (2.06, 5.07, False, 1.0, "bonus : présentation du gant"),
 ]
 tmp = tempfile.mkdtemp(prefix="montage023-"); liste = []
 for i, (a, b, m, v, _) in enumerate(PLANS + BONUS):

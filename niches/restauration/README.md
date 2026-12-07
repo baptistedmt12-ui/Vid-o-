@@ -89,3 +89,7 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
   (≈ 1 min) : le problème venait d'une question finale arrivée 10 s avant la fin de la vidéo.
 - La fin peut **résoudre** l'histoire ou la **laisser en suspens** (les gens commentent d'eux-mêmes), selon l'histoire.
 - Scripts trop courts : il manque ~10 s de voix à chaque fois → viser ≈ 260-280 mots.
+
+## Dynamisme (vidéo 023)
+- **Les 20 premières secondes doivent être très dynamiques** : vitesse normale, plans courts, les moments les plus
+  rapides / satisfaisants d'abord, aucun plan lent de présentation. Un éventuel ralenti seulement après 20 s.
