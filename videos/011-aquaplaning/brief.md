@@ -58,9 +58,10 @@
 
 - [x] v1 : son de pluie + effet bug sur les titres → corrigé en v2
 - [x] v2 nuit : effets glitch → supprimés en v3
-- [ ] Retours de l'utilisateur sur cartoon v2 / nuit v3
+- [x] Textes qui clignotent entre les plans → corrigé (cartoon v3, nuit v4)
+- [ ] Retours de l'utilisateur sur cartoon v3 / nuit v4
 
 ## Exports
 
-- `export/011-cartoon-v2.mp4` — 1 min 17, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 60 Mo (v1 retirée, reste dans l'historique Git).
-- `export/011-nuit-v3.mp4` — idem, sans effets glitch, 37 Mo (v1/v2 dans l'historique Git).
+- `export/011-cartoon-v3.mp4` — 1 min 17, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 57 Mo.
+- `export/011-nuit-v4.mp4` — idem, 36 Mo. (Anciennes versions dans l'historique Git.)
