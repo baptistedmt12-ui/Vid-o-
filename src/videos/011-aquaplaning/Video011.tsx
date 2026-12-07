@@ -153,14 +153,15 @@ const BeatView: React.FC<{ b: Beat; i: number; style: Style; last: boolean }> = 
       if (kind === "diag") st = { clipPath: `polygon(0 0, ${k * 220}% 0, 0 ${k * 220}%)` };
       if (kind === "pop") st = { transform: `scale(${lerp(1.3, 1, k)})`, opacity: Math.min(1, k * 2) };
     } else {
-      const kind = ["zoom", "slide", "zoom", "fade"][i % 4];
-      if (kind === "zoom") st = { transform: `scale(${lerp(1.18, 1, k)})`, filter: `blur(${(1 - k) * 14}px)`, opacity: k };
-      if (kind === "slide") st = { transform: `translateY(${(1 - k) * 160}px)`, opacity: k };
-      if (kind === "fade") st = { opacity: k };
+      // enchaînements nets : ni flou, ni fondu, ni flash (effet « glitch » jugé moche)
+      const kind = ["up", "left", "cut", "right"][i % 4];
+      if (kind === "up") st = { transform: `translateY(${(1 - k) * 1920}px)` };
+      if (kind === "left") st = { transform: `translateX(${(1 - k) * 1080}px)` };
+      if (kind === "right") st = { transform: `translateX(${(k - 1) * 1080}px)` };
     }
   }
   const [bg, kind] = CARTOON_BG[i % CARTOON_BG.length];
-  const punch = 1 + Math.max(0, 1 - f / 10) * (style === "cartoon" ? 0.04 : 0.025);
+  const punch = style === "cartoon" ? 1 + Math.max(0, 1 - f / 10) * 0.04 : 1;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={st}>

@@ -45,10 +45,15 @@
   - plus de titre « fantôme » : le titre sortant disparaît net à l'arrivée du plan suivant, et le titre ne subit plus
     le zoom-flou de la transition.
 
+- *2026-12-07* — nuit v3 (`export/011-nuit-v3.mp4`) : retour « effets glitch moches et dérangeants » →
+  transitions zoom-flou, fondus enchaînés, flash blanc de l'éclair, flou d'entrée du chiffre « Réflexe » et
+  petit zoom d'entrée supprimés : enchaînements nets (glissements / coupes). Version cartoon inchangée (v2).
+
 ## À faire / retours
 
 - [x] v1 : son de pluie + effet bug sur les titres → corrigé en v2
-- [ ] Retours de l'utilisateur sur la v2
+- [x] v2 nuit : effets glitch → supprimés en v3
+- [ ] Retours de l'utilisateur sur cartoon v2 / nuit v3
 
 ## Exports
 

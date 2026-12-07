@@ -1005,7 +1005,7 @@ export const Eclair: React.FC = () => {
           <path d="M40 -330 L-150 40 L-10 40 L-80 330 L160 -60 L20 -60 L110 -330 Z" fill={t.accent} {...S} strokeWidth={S.strokeWidth + 4} />
         </svg>
       </Obj>
-      <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: flash * 0.8 }} />
+      {t.style === "cartoon" && <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: flash * 0.8 }} />}
     </>
   );
 };
@@ -1040,7 +1040,6 @@ export const ReflexeCard: React.FC<{ n: number; entry: "slam" | "spin" | "zoom" 
             textShadow: "0 0 60px rgba(255,201,60,0.5)",
             transform: `scale(${lerp(1.4, 1, k)})`,
             opacity: k,
-            filter: `blur(${(1 - k) * 10}px)`,
           }}
         >
           {n}
