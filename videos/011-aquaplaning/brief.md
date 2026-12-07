@@ -40,3 +40,8 @@
 ## À faire / retours
 
 - [ ] Retours de l'utilisateur sur les deux versions
+
+## Exports
+
+- `export/011-cartoon-v1.mp4` — 1 min 17, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 63 Mo.
+- `export/011-nuit-v1.mp4` — idem, 45 Mo.
