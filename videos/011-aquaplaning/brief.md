@@ -37,9 +37,18 @@
     pulsée), pluie de fond, éclaboussures, crissement, moteur, tonnerre… Mixage comme la 010 v2 : 3 niveaux sous la
     voix, baissés pendant que la voix parle ; version nuit avec des bruitages plus sobres (clics, souffles, graves).
 
+- *2026-12-07* — v2 (`export/011-cartoon-v2.mp4`, `export/011-nuit-v2.mp4`) : retour « son de pluie désagréable,
+  effet bug/freeze sur les écritures » →
+  - son de pluie de fond supprimé (la pluie reste à l'image) ;
+  - titres stables : le bloc entier apparaît d'un coup (rebond en cartoon, glissé-fondu en nuit) au lieu des lettres
+    qui grossissaient une à une et faisaient changer les mots de ligne ;
+  - plus de titre « fantôme » : le titre sortant disparaît net à l'arrivée du plan suivant, et le titre ne subit plus
+    le zoom-flou de la transition.
+
 ## À faire / retours
 
-- [ ] Retours de l'utilisateur sur les deux versions
+- [x] v1 : son de pluie + effet bug sur les titres → corrigé en v2
+- [ ] Retours de l'utilisateur sur la v2
 
 ## Exports
 

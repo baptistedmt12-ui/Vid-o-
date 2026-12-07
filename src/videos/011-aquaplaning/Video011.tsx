@@ -137,8 +137,10 @@ const transitions = (style: Style) => {
 
 const OV = 8;
 
-const BeatView: React.FC<{ b: Beat; i: number; style: Style }> = ({ b, i, style }) => {
-  const { f } = useB();
+const BeatView: React.FC<{ b: Beat; i: number; style: Style; last: boolean }> = ({ b, i, style, last }) => {
+  const { f, dur } = useB();
+  // le titre du plan sortant disparaît net quand le suivant arrive (pas de titre fantôme)
+  const showTitle = last || f < dur - OV;
   const k = interpolate(f, [0, OV], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   let st: React.CSSProperties = {};
   if (i > 0) {
@@ -160,13 +162,15 @@ const BeatView: React.FC<{ b: Beat; i: number; style: Style }> = ({ b, i, style 
   const [bg, kind] = CARTOON_BG[i % CARTOON_BG.length];
   const punch = 1 + Math.max(0, 1 - f / 10) * (style === "cartoon" ? 0.04 : 0.025);
   return (
-    <AbsoluteFill style={st}>
-      <AbsoluteFill style={{ transform: `scale(${punch})` }}>
-        <ThemedBg color={bg} kind={kind} />
-        {b.el}
-        {style === "nuit" && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(7,7,10,0.9) 0%, rgba(7,7,10,0) 30%)", pointerEvents: "none" }} />}
-        {b.title && <ThemedTitle text={b.title} size={b.size} accent={b.accent} />}
+    <AbsoluteFill>
+      <AbsoluteFill style={st}>
+        <AbsoluteFill style={{ transform: `scale(${punch})` }}>
+          <ThemedBg color={bg} kind={kind} />
+          {b.el}
+          {style === "nuit" && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(7,7,10,0.9) 0%, rgba(7,7,10,0) 30%)", pointerEvents: "none" }} />}
+        </AbsoluteFill>
       </AbsoluteFill>
+      {b.title && showTitle && <ThemedTitle text={b.title} size={b.size} accent={b.accent} />}
     </AbsoluteFill>
   );
 };
@@ -215,7 +219,7 @@ const Video011: React.FC<{ style: Style }> = ({ style }) => (
         return (
           <Sequence key={i} from={from} durationInFrames={dur} name={`${String(i + 1).padStart(2, "0")} ${b.title ?? "Réflexe"}`}>
             <BeatCtx.Provider value={{ start: b.t, dur }}>
-              <BeatView b={b} i={i} style={style} />
+              <BeatView b={b} i={i} style={style} last={i + 1 === B.length} />
             </BeatCtx.Provider>
           </Sequence>
         );
@@ -226,7 +230,6 @@ const Video011: React.FC<{ style: Style }> = ({ style }) => (
 
       <Audio src={staticFile("011-aquaplaning/rushes/voix-off-v1.mp3")} />
       <Audio src={A(`musique-${style}.wav`)} volume={style === "nuit" ? 0.15 : 0.12} />
-      <Audio src={A("pluie.wav")} loop volume={(GAIN.pluie ?? 1) * (style === "nuit" ? 0.14 : 0.08)} />
       {transitions(style).map(({ t, n }, k) => (
         <Sequence key={"w" + k} from={Math.max(0, sec(t) - 3)} durationInFrames={20} name={n}>
           <Audio src={A(`${n}.wav`)} volume={(f) => vol(n, TIER.D * 0.8, t + f / FPS, true)} />

@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
-import { Bg, C, Chip, INK, TITLE_FONT, Title as CartoonTitle, clamp, lerp, useB } from "../010-voix-off-cartoon/cartoon";
+import { Bg, C, Chip, INK, TITLE_FONT, clamp, lerp, useB } from "../010-voix-off-cartoon/cartoon";
 
 /*
  * Vidéo 011 — deux habillages pour le même découpage :
@@ -135,7 +135,7 @@ export const Rain: React.FC<{ n?: number; speed?: number; opacity?: number; angl
 
 export const NightTitle: React.FC<{ text: string; top?: number; size?: number; accent?: string[] }> = ({ text, top = 300, size = 76, accent = [] }) => {
   const { f } = useB();
-  const words = text.split(" ");
+  const k = interpolate(f, [0, 6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <div
       style={{
@@ -150,28 +150,56 @@ export const NightTitle: React.FC<{ text: string; top?: number; size?: number; a
         lineHeight: 1.08,
         letterSpacing: "-0.01em",
         textTransform: "uppercase",
+        opacity: k,
+        transform: `translateY(${(1 - k) * 24}px)`,
+        textShadow: "0 6px 24px rgba(0,0,0,0.9), 0 2px 0 rgba(0,0,0,0.6)",
       }}
     >
-      {words.map((w, i) => {
-        const k = interpolate(f - i * 1.6, [0, 7], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-        const hot = accent.includes(w);
-        return (
-          <span
-            key={i}
-            style={{
-              display: "inline-block",
-              margin: `0 ${size * 0.13}px`,
-              color: hot ? YELLOW : "#fff",
-              opacity: k,
-              transform: `translateY(${(1 - k) * 40}px)`,
-              filter: `blur(${(1 - k) * 8}px)`,
-              textShadow: "0 6px 24px rgba(0,0,0,0.9), 0 2px 0 rgba(0,0,0,0.6)",
-            }}
-          >
-            {w}
-          </span>
-        );
-      })}
+      {text.split(" ").map((w, i) => (
+        <span key={i} style={{ display: "inline-block", margin: `0 ${size * 0.13}px`, color: accent.includes(w) ? YELLOW : "#fff" }}>
+          {w}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+/** Titre cartoon stable : le bloc entier rebondit (pas de lettres qui changent la mise en page). */
+export const CartoonTitleStable: React.FC<{ text: string; size?: number; accent?: string[]; accentColor?: string }> = ({ text, size = 92, accent = [], accentColor = C.yellow }) => {
+  const { sp } = useB();
+  const k = sp(0, 11, 210);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 300,
+        left: 80,
+        width: 820,
+        textAlign: "center",
+        transform: `translateY(${(1 - k) * 40}px) scale(${lerp(0.7, 1, k)}) rotate(-2deg)`,
+        opacity: Math.min(1, k * 2.5),
+        fontFamily: TITLE_FONT,
+        fontSize: size,
+        lineHeight: 1.08,
+        letterSpacing: "0.02em",
+      }}
+    >
+      {text.split(" ").map((w, i) => (
+        <span
+          key={i}
+          style={{
+            display: "inline-block",
+            whiteSpace: "nowrap",
+            margin: `0 ${size * 0.14}px`,
+            color: accent.includes(w) ? accentColor : "#fff",
+            WebkitTextStroke: `${size * 0.1}px ${INK}`,
+            paintOrder: "stroke fill",
+            textShadow: `0 ${size * 0.09}px 0 ${INK}`,
+          }}
+        >
+          {w}
+        </span>
+      ))}
     </div>
   );
 };
@@ -179,7 +207,7 @@ export const NightTitle: React.FC<{ text: string; top?: number; size?: number; a
 export const ThemedTitle: React.FC<{ text: string; size?: number; accent?: string[]; accentColor?: string }> = ({ text, size, accent, accentColor }) => {
   const t = useT();
   if (t.style === "nuit") return <NightTitle text={text} size={size ? size * 0.84 : 76} accent={accent} />;
-  return <CartoonTitle text={text} size={size ?? 92} accent={accent} accentColor={accentColor} />;
+  return <CartoonTitleStable text={text} size={size ?? 92} accent={accent} accentColor={accentColor} />;
 };
 
 /** Étiquette : pastille blanche cartoon, ou rectangle jaune arrondi la nuit (comme « TOI » / « CYCLISTE »). */
