@@ -49,6 +49,11 @@
   transitions zoom-flou, fondus enchaînés, flash blanc de l'éclair, flou d'entrée du chiffre « Réflexe » et
   petit zoom d'entrée supprimés : enchaînements nets (glissements / coupes). Version cartoon inchangée (v2).
 
+- *2026-12-07* — cartoon v3 + nuit v4 : retour « les écritures clignotent, disparaissent et réapparaissent » →
+  à chaque changement de plan le titre disparaissait 2–3 images puis revenait en fondu (clignotement toutes les ~1,2 s).
+  Le titre suivant remplace maintenant directement le précédent, sans aucune image vide ni fondu
+  (cartoon : léger rebond d'échelle 94 % → 100 % seulement ; nuit : apparition directe).
+
 ## À faire / retours
 
 - [x] v1 : son de pluie + effet bug sur les titres → corrigé en v2

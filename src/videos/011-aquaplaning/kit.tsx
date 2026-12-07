@@ -134,8 +134,6 @@ export const Rain: React.FC<{ n?: number; speed?: number; opacity?: number; angl
 // ---------------------------------------------------------------- titres & étiquettes
 
 export const NightTitle: React.FC<{ text: string; top?: number; size?: number; accent?: string[] }> = ({ text, top = 300, size = 76, accent = [] }) => {
-  const { f } = useB();
-  const k = interpolate(f, [0, 6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <div
       style={{
@@ -150,8 +148,6 @@ export const NightTitle: React.FC<{ text: string; top?: number; size?: number; a
         lineHeight: 1.08,
         letterSpacing: "-0.01em",
         textTransform: "uppercase",
-        opacity: k,
-        transform: `translateY(${(1 - k) * 24}px)`,
         textShadow: "0 6px 24px rgba(0,0,0,0.9), 0 2px 0 rgba(0,0,0,0.6)",
       }}
     >
@@ -167,7 +163,7 @@ export const NightTitle: React.FC<{ text: string; top?: number; size?: number; a
 /** Titre cartoon stable : le bloc entier rebondit (pas de lettres qui changent la mise en page). */
 export const CartoonTitleStable: React.FC<{ text: string; size?: number; accent?: string[]; accentColor?: string }> = ({ text, size = 92, accent = [], accentColor = C.yellow }) => {
   const { sp } = useB();
-  const k = sp(0, 11, 210);
+  const k = sp(0, 12, 260);
   return (
     <div
       style={{
@@ -176,8 +172,7 @@ export const CartoonTitleStable: React.FC<{ text: string; size?: number; accent?
         left: 80,
         width: 820,
         textAlign: "center",
-        transform: `translateY(${(1 - k) * 40}px) scale(${lerp(0.7, 1, k)}) rotate(-2deg)`,
-        opacity: Math.min(1, k * 2.5),
+        transform: `scale(${lerp(0.94, 1, k)}) rotate(-2deg)`,
         fontFamily: TITLE_FONT,
         fontSize: size,
         lineHeight: 1.08,

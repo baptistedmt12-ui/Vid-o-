@@ -139,7 +139,7 @@ const OV = 8;
 
 const BeatView: React.FC<{ b: Beat; i: number; style: Style; last: boolean }> = ({ b, i, style, last }) => {
   const { f, dur } = useB();
-  // le titre du plan sortant disparaît net quand le suivant arrive (pas de titre fantôme)
+  // le titre du plan sortant disparaît exactement quand celui du plan suivant apparaît (aucune image sans titre)
   const showTitle = last || f < dur - OV;
   const k = interpolate(f, [0, OV], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   let st: React.CSSProperties = {};
