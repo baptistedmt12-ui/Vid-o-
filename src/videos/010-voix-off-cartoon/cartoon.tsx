@@ -257,17 +257,19 @@ export const CarSide: React.FC<{
   blink?: number;
   squash?: number;
   blinker?: boolean;
-}> = ({ color = C.red, wheel = 0, mood = "happy", look = [0.4, 0], blink = 0, squash = 0, blinker = false }) => (
+  eyes?: boolean;
+  ink?: string;
+}> = ({ color = C.red, wheel = 0, mood = "happy", look = [0.4, 0], blink = 0, squash = 0, blinker = false, eyes = true }) => (
   <svg viewBox="-20 -20 360 210" width="100%" height="100%" style={{ overflow: "visible" }}>
     <g transform={`translate(160 170) scale(${1 + squash * 0.12} ${1 - squash * 0.12}) translate(-160 -170)`}>
       <path d="M20 120 Q18 80 60 76 L95 74 Q120 22 175 20 L215 20 Q250 22 270 70 L300 76 Q325 82 322 118 L320 140 L22 140 Z" fill={color} {...S} />
       <path d="M112 74 Q130 36 172 34 L186 34 L186 74 Z" fill="#CFEFFF" {...S} strokeWidth={6} />
       <path d="M200 34 L214 34 Q244 36 258 74 L200 74 Z" fill="#CFEFFF" {...S} strokeWidth={6} />
-      <Eyes x={230} y={54} r={13} gap={30} look={look} mood={mood} blink={blink} />
+      {eyes && <Eyes x={230} y={54} r={13} gap={30} look={look} mood={mood} blink={blink} />}
       <rect x="300" y="88" width="20" height="16" rx="6" fill={C.yellow} {...S} strokeWidth={5} />
       <rect x="20" y="88" width="16" height="16" rx="5" fill={blinker ? C.orange : "#C0392B"} {...S} strokeWidth={5} />
       <path d="M140 92 L176 92" {...S} strokeWidth={6} />
-      <path d={mood === "scared" ? "M262 112 Q275 104 288 112" : mood === "sad" ? "M262 116 Q275 106 288 116" : "M260 108 Q275 122 290 108"} fill="none" {...S} strokeWidth={6} />
+      {eyes && <path d={mood === "scared" ? "M262 112 Q275 104 288 112" : mood === "sad" ? "M262 116 Q275 106 288 116" : "M260 108 Q275 122 290 108"} fill="none" {...S} strokeWidth={6} />}
     </g>
     {[80, 260].map((wx) => (
       <g key={wx} transform={`translate(${wx} 142) rotate(${wheel})`}>

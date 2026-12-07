@@ -1,0 +1,42 @@
+# Vidéo 011 — Aquaplaning : les 3 bons réflexes (2 versions)
+
+- **Statut :** 🔍 Relecture
+- **Format :** 9:16 (1080×1920), 30 i/s
+- **Durée :** 1 min 17 (77,4 s)
+- **Plateforme :** TikTok
+- **Compositions Remotion :** `Video011Cartoon` et `Video011Nuit` (`src/videos/011-aquaplaning/`)
+
+## Ma demande
+
+> Voici un nouvel Audio, fait moi la vidéo et tu me fait deux version, une comme d'habitude donc en cartoon
+> et une avec le style de l'image que je t'es envoyé
+
+## Fichiers reçus
+
+| Fichier | Dossier | Description |
+|---------|---------|-------------|
+| `voix-off-v1.mp3` | `rushes/` | Voix off (77,3 s) — aquaplaning, les 3 bons réflexes |
+| `reference-style.png` | `assets/` | Capture TikTok de référence pour la version « nuit » (route 3D de nuit, voiture jaune, étiquettes jaunes) |
+
+## Ce qui a été fait
+
+- *2026-12-07* — v1, deux versions sur le **même découpage** (voix transcrite avec Whisper, `transcription.json`) :
+  - **66 plans** (0,5 à 1,8 s, 1,17 s en moyenne), chaque plan calé sur le mot qu'il illustre.
+  - **Version cartoon** (`export/011-cartoon-v1.mp4`) : comme la vidéo 010 (couleurs franches, contours épais,
+    voitures à yeux, transitions iris/volets, titres qui rebondissent). Route vue de dessus ou de profil sous la pluie.
+  - **Version nuit** (`export/011-nuit-v1.mp4`) : style de la référence — fond noir, **route d'autoroute en vraie 3D**
+    (CSS 3D) avec voiture jaune en volumes, camion, flaques qui brillent, gerbes d'eau, arbres flous, pluie fine ;
+    étiquettes jaunes « TOI », « CAMION », « EAU »… ; titre Montserrat Black blanc + mots clés en jaune ;
+    transitions zoom-flou / glissement / fondu ; mêmes illustrations que le cartoon, recolorées (jaune, halo).
+  - Illustrations dessinées en code : volant, pédales frein/accélérateur, compte-tours, compteur, coupe de pneu
+    dont les rainures se remplissent d'eau, pneu qui monte sur un film d'eau, ski, cerveau qui crie, roue bloquée,
+    courbes « d'un coup » / « doucement », sablier, éternité, panneau 130 → 110, marteau du juge, pneu neuf/usé,
+    piège à mâchoires, calendrier, éclair…
+  - Cartes « RÉFLEXE 1/2/3 » + pastille « Réflexe n/3 » en bas à gauche.
+  - **Son** (`scripts/sons.py`, tout synthétisé) : une musique par version (cartoon entraînante / nuit sombre et
+    pulsée), pluie de fond, éclaboussures, crissement, moteur, tonnerre… Mixage comme la 010 v2 : 3 niveaux sous la
+    voix, baissés pendant que la voix parle ; version nuit avec des bruitages plus sobres (clics, souffles, graves).
+
+## À faire / retours
+
+- [ ] Retours de l'utilisateur sur les deux versions
