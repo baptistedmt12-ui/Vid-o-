@@ -24,7 +24,7 @@ Ce fichier regroupe trois choses :
 | 008 | 5 étapes pour tes premières handstand push-ups (On Air) | 🔍 Relecture | 9:16 (1080×1920) 59,94 i/s | 1 min 02 | `Video008` | — | — | — | v1 : carte étapes + axe des jambes suivi |
 | 009 | Restauration chaussure noire (flammes en ouverture) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 02 | — (coupes ffmpeg) | — | — | — | v1 qualité max envoyée (158 Mo, hors GitHub : envoi LFS coupé par le proxy), modèle = montage bordeaux |
 | 010 | Le créneau en 6 étapes (motion design cartoon) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 15 | `Video010` | — | — | — | v2 : bruitages remixés (3 niveaux sous la voix, variantes) |
-| 011 | Aquaplaning : les 3 bons réflexes (cartoon + nuit 3D) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 17 | `Video011Cartoon`, `Video011Nuit` | — | — | — | cartoon v3 + nuit v4 : sans son de pluie, sans glitch, textes qui ne clignotent plus |
+| 011 | Aquaplaning : les 3 bons réflexes (cartoon + nuit 3D) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 17 | `Video011Cartoon`, `Video011Nuit` | — | — | — | cartoon v3 (validée) + nuit v5 : images cassées par la 3D de Chromium corrigées (plus de clignotement) |
 | 012 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées

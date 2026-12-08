@@ -54,14 +54,22 @@
   Le titre suivant remplace maintenant directement le précédent, sans aucune image vide ni fondu
   (cartoon : léger rebond d'échelle 94 % → 100 % seulement ; nuit : apparition directe).
 
+- *2026-12-08* — nuit v5 : « les textes clignotent toujours » (cartoon v3 validée). Vraie cause : un **défaut de
+  capture de Chromium** avec la route 3D (couches CSS 3D géantes : sol 6000×8000 px, route 8000 px) — certaines
+  images sortaient cassées (écran noir, titre répété en bandes), au hasard, d'où le clignotement. Corrections :
+  sol supprimé, route raccourcie (4000 px), coupes franches sans superposition de plans en nuit, rendu
+  `--gl=angle`, et rendu double avec comparaison image par image : chaque image qui diffère entre les deux
+  passes est re-rendue jusqu'à obtenir une version propre confirmée, puis encodage H.264 CRF 14.
+
 ## À faire / retours
 
 - [x] v1 : son de pluie + effet bug sur les titres → corrigé en v2
 - [x] v2 nuit : effets glitch → supprimés en v3
 - [x] Textes qui clignotent entre les plans → corrigé (cartoon v3, nuit v4)
-- [ ] Retours de l'utilisateur sur cartoon v3 / nuit v4
+- [x] Nuit v4 : images cassées par Chromium (clignotement) → corrigé en v5
+- [ ] Retours de l'utilisateur sur nuit v5
 
 ## Exports
 
 - `export/011-cartoon-v3.mp4` — 1 min 17, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 57 Mo.
-- `export/011-nuit-v4.mp4` — idem, 36 Mo. (Anciennes versions dans l'historique Git.)
+- `export/011-nuit-v5.mp4` — idem, voir taille dans SUIVI. (Anciennes versions dans l'historique Git.)

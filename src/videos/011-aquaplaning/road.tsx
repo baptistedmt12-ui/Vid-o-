@@ -213,18 +213,16 @@ export const Road3D: React.FC<{ v: RoadVariant; labels?: { text: string; on: "ca
   const dashOff = s.dist % 160;
   const treeOff = s.dist % 700;
   return (
-    <AbsoluteFill style={{ background: "#060608", perspective: "1500px", perspectiveOrigin: `540px ${sy - 380}px`, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: "#08090B", perspective: "1500px", perspectiveOrigin: `540px ${sy - 380}px`, overflow: "hidden" }}>
       <div style={{ ...P3, left: 540, top: sy, transform: `rotateX(${cam.tilt}deg) rotateZ(${cam.yaw}deg) scale(${cam.z * 1.25}) translate(${-(cam.x ?? 0)}px, ${-(cam.y ?? 0)}px)` }}>
-        {/* sol */}
-        <div style={{ position: "absolute", left: -3000, top: -4000, width: 6000, height: 8000, background: "#0A0B0D" }} />
         {/* route : 3 voies de 170 px */}
         <div
           style={{
             position: "absolute",
             left: -275,
-            top: -4000,
+            top: -2800,
             width: 550,
-            height: 8000,
+            height: 4000,
             background: "#1A1B21",
             boxShadow: "0 0 0 6px #e8e8e8, 0 0 0 46px #141519",
           }}
@@ -235,16 +233,16 @@ export const Road3D: React.FC<{ v: RoadVariant; labels?: { text: string; on: "ca
             style={{
               position: "absolute",
               left: x - 5,
-              top: -4000,
+              top: -2800,
               width: 10,
-              height: 8000,
+              height: 4000,
               background: `repeating-linear-gradient(180deg, #e8e8e8 0 70px, transparent 70px 160px)`,
               backgroundPosition: `0 ${dashOff}px`,
             }}
           />
         ))}
         {/* reflets d'eau sur la chaussée */}
-        <div style={{ position: "absolute", left: -275, top: -4000, width: 550, height: 8000, background: `repeating-linear-gradient(180deg, transparent 0 260px, rgba(120,170,220,0.07) 260px 300px, transparent 300px 560px)`, backgroundPosition: `0 ${s.dist % 560}px` }} />
+        <div style={{ position: "absolute", left: -275, top: -2800, width: 550, height: 4000, background: `repeating-linear-gradient(180deg, transparent 0 260px, rgba(120,170,220,0.07) 260px 300px, transparent 300px 560px)`, backgroundPosition: `0 ${s.dist % 560}px` }} />
         {s.puddles.map((p, i) => (
           <div
             key={i}

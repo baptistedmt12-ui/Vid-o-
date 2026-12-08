@@ -136,11 +136,14 @@ const transitions = (style: Style) => {
 // --------------------------------------------------------------- transitions
 
 const OV = 8;
+/** Chevauchement entre plans : aucun en nuit (coupes franches). Superposer deux routes 3D en mouvement
+ *  fait rater des captures à Chromium (images noires avec le titre répété en bandes = clignotement). */
+const ovOf = (style: Style) => (style === "nuit" ? 0 : OV);
 
 const BeatView: React.FC<{ b: Beat; i: number; style: Style; last: boolean }> = ({ b, i, style, last }) => {
   const { f, dur } = useB();
   // le titre du plan sortant disparaît exactement quand celui du plan suivant apparaît (aucune image sans titre)
-  const showTitle = last || f < dur - OV;
+  const showTitle = last || f < dur - ovOf(style);
   const k = interpolate(f, [0, OV], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   let st: React.CSSProperties = {};
   if (i > 0) {
@@ -153,11 +156,7 @@ const BeatView: React.FC<{ b: Beat; i: number; style: Style; last: boolean }> = 
       if (kind === "diag") st = { clipPath: `polygon(0 0, ${k * 220}% 0, 0 ${k * 220}%)` };
       if (kind === "pop") st = { transform: `scale(${lerp(1.3, 1, k)})`, opacity: Math.min(1, k * 2) };
     } else {
-      // enchaînements nets : ni flou, ni fondu, ni flash (effet « glitch » jugé moche)
-      const kind = ["up", "left", "cut", "right"][i % 4];
-      if (kind === "up") st = { transform: `translateY(${(1 - k) * 1920}px)` };
-      if (kind === "left") st = { transform: `translateX(${(1 - k) * 1080}px)` };
-      if (kind === "right") st = { transform: `translateX(${(k - 1) * 1080}px)` };
+      // nuit : coupe franche, aucun effet de transition
     }
   }
   const [bg, kind] = CARTOON_BG[i % CARTOON_BG.length];
@@ -216,7 +215,7 @@ const Video011: React.FC<{ style: Style }> = ({ style }) => (
       {B.map((b, i) => {
         const end = i + 1 < B.length ? B[i + 1].t : DURATION_S;
         const from = sec(b.t);
-        const dur = sec(end) - from + (i + 1 < B.length ? OV : 0);
+        const dur = sec(end) - from + (i + 1 < B.length ? ovOf(style) : 0);
         return (
           <Sequence key={i} from={from} durationInFrames={dur} name={`${String(i + 1).padStart(2, "0")} ${b.title ?? "Réflexe"}`}>
             <BeatCtx.Provider value={{ start: b.t, dur }}>
