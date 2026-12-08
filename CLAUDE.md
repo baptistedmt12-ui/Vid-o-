@@ -78,6 +78,8 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
   vitesse (0,95 à 1,2), générés une fois chacun (même coût), puis recollés avec ffmpeg (blancs retirés, pauses
   0,25 à 0,55 s) → `rushes/voix-off-vX.wav` (montage) + `.mp3` 320 kb/s (écoute).
   Script tout fait : `python3 scripts/voix-off-elevenlabs.py videos/NNN-nom v1` (ne regénère pas un passage existant).
+- **Accroche (premières phrases) = priorité** : un passage par phrase, émotions très contrastées, pour retenir
+  la personne qui scrolle (voir la vidéo 014).
 - **Ton très dynamique** (c'est du sport) : balises énergiques ([energetic], [excited], [powerful]…),
   points d'exclamation, mots clés en MAJUSCULES, stabilité 0.0 (mode Creative).
 - **Débit rapide** (Nicolas a été jugé trop lent) : pas de points de suspension, vitesse ~1,15 en moyenne,

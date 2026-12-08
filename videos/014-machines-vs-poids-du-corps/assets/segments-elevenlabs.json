@@ -1,0 +1,13 @@
+[
+ {"speed":1.1,"pause_after":0.15,"text":"[frustrated][disbelief] Tu vas à la salle depuis SIX MOIS, mais tu ne peux toujours pas faire UNE SEULE traction ?!"},
+ {"speed":1.0,"pause_after":0.1,"text":"[reassuring] Ce n'est PAS un manque de motivation."},
+ {"speed":1.05,"pause_after":0.15,"text":"[serious][firm] C'est ta FAÇON de t'entraîner qui pose problème !"},
+ {"speed":1.15,"pause_after":0.35,"text":"[excited][confident] Et je vais te montrer comment faire pour devenir VRAIMENT fort !"},
+ {"speed":1.2,"pause_after":0.3,"text":"[mocking][amused] La plupart des débutants arrivent à la salle et font toujours la même chose : vingt minutes de tapis, puis les machines. Une machine pour les biceps, une pour les cuisses, une pour les épaules. [explaining] Ça s'appelle de l'isolation : un seul muscle travaille à la fois."},
+ {"speed":1.15,"pause_after":0.3,"text":"[serious] Le problème, c'est que ton corps ne fonctionne JAMAIS comme ça dans la vraie vie. [warm] Quand tu portes tes courses, que tu montes des escaliers ou que tu soulèves un enfant, [emphatic] TOUS tes muscles travaillent ensemble !"},
+ {"speed":1.1,"pause_after":0.35,"text":"[challenging] Alors demande à quelqu'un qui ne fait que des machines de faire dix pompes ou une traction. [laughs] Souvent, il n'y arrive PAS. [disappointed] Ses muscles ont grossi un peu, mais ils n'ont jamais appris à travailler en ÉQUIPE."},
+ {"speed":1.2,"pause_after":0.3,"text":"[energetic] Voilà le BON ordre ! D'abord, le poids du corps : pompes, squats, fentes, gainage et tractions. [encouraging] Si une traction est trop dure, commence par la phase de descente, lentement. Si les pompes sont trop dures, fais-les contre une table !"},
+ {"speed":1.2,"pause_after":0.3,"text":"[motivated] Ensuite, quand tu maîtrises ton propre poids, passe aux GROS mouvements avec des charges : le squat, le développé couché, le soulevé de terre, le rowing, le développé au-dessus de la tête ! [confident] Ce sont des exercices qui font travailler plusieurs articulations et plein de muscles en même temps. [powerful] C'est LÀ que tu gagnes vraiment en force !"},
+ {"speed":1.1,"pause_after":0.3,"text":"[curious] Et l'isolation, alors ? [reassuring] Elle ne disparaît pas. [knowingly] Elle arrive à la FIN de la séance, pour finir un muscle, pas pour le construire."},
+ {"speed":1.1,"pause_after":0.0,"text":"[playful] Dis-moi en commentaire combien de pompes tu fais d'affilée ! [teasing] Parce que sinon, dans six mois, on te reposera la même question."}
+]
