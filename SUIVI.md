@@ -23,7 +23,7 @@ Ce fichier regroupe trois choses :
 | 007 | Inox en muscu (extrait « Que devient Inox en Muscu ») | 🔍 Relecture | 9:16 (1080×1920) 25 i/s | 1 min 06 | `Video007` | — | — | — | v1 rendue, musique générée calée sur les coupes |
 | 008 | 5 étapes pour tes premières handstand push-ups (On Air) | 🔍 Relecture | 9:16 (1080×1920) 59,94 i/s | 1 min 02 | `Video008` | — | — | — | v1 : carte étapes + axe des jambes suivi |
 | 009 | Restauration chaussure noire (flammes en ouverture) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 02 | — (coupes ffmpeg) | — | — | — | v1 qualité max envoyée (158 Mo, hors GitHub : envoi LFS coupé par le proxy), modèle = montage bordeaux |
-| 010 | Castor et Porki — braquage à l'apéro et garde à vue | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 30 s | `Video010` | — | — | — | v1 : visages d'origine détourés, voix off + bruitages ElevenLabs, export LFS |
+| 010 | Castor et Porki — braquage à l'apéro et garde à vue | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 30 s | `Video010` | — | — | — | v2 : animation pantins (visages d'origine), sans voix off, export LFS |
 | 011 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées

@@ -33,6 +33,19 @@
   - Habillage BD (trame, police Bangers), cartouches petits sur le côté, hors zones TikTok.
   - Export : `export/010-v1.mp4` — 30 s, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 157 Mo (Git LFS), −17 LUFS.
 
+- *(2026-12-08)* — v2 (retour : « on doit les voir bouger, vivants », pas de voix ElevenLabs) :
+  - **Animation pantins** : chaque personnage découpé dans les couvertures d'origine (tête, bras, jambon séparés,
+    `assets/pantins/`), corps reconstitué sous les pièces mobiles (LaMa). Visages = pixels d'origine.
+  - Mouvements : marche (rebond, balancier, respiration), Castor qui rigole (tête), Porki qui grogne / secoue la tête,
+    jambon qui balance, Porki qui tape les barreaux du poing, caviste qui panique.
+  - Décors = couvertures sans les personnages (`decor-boutique*.jpg`, effacement LaMa), titre caché par un fondu.
+  - Histoire : arrivée devant la cave → vitrine qui explose → sortie avec le butin → gendarmerie + fuite
+    (Porki traîne) → garde à vue → photos d'identité → teaser « La grande évasion ».
+  - **Pas de voix off.** Son = bruitages et musique déjà générés en v1 (aucun nouveau crédit ElevenLabs).
+  - Export : `export/010-v2.mp4` — 30 s, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 127 Mo (Git LFS), −16 LUFS.
+    La v1 a été retirée de Git LFS.
+
 ## À faire / retours
 
-- [ ] Retours de l'utilisateur sur la v1
+- [x] Retour v1 : pas assez vivant, pas de voix ElevenLabs
+- [ ] Retours sur la v2
