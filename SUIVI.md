@@ -37,7 +37,8 @@ Ce fichier regroupe trois choses :
 | 021 | Gant turquoise Rawlings (restauration) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 03 + 9 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 212 Mo via LFS |
 | 022 | Gant de receveur Wilson A2000 (restauration) | 🔍 Relecture | 9:16 (720p→1080p) 30 i/s | 1 min 02 + 7 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 128 Mo via LFS |
 | 023 | Gant beige lacets turquoise, dynamique (restauration) | 🔍 Relecture | 9:16 (720p→1080p) 30 i/s | 1 min 00 + 3 s | — (ffmpeg) | — | — | — | montage v2 (20 premières s à vitesse normale), 108 Mo via LFS |
-| 024 | | 💡 Idée | | | | | | | |
+| 024 | Gant bleu Rawlings (restauration) | 🔍 Relecture | 9:16 (720p→1080p) 30 i/s | 1 min 02 + 7,6 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 143 Mo via LFS |
+| 025 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
