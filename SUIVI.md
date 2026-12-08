@@ -27,7 +27,8 @@ Ce fichier regroupe trois choses :
 | 011 | Les 4 erreurs pour reprendre le sport après 30 ans | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 19 | `Video011` | — | — | — | v1 cartoon, 55 scènes, 12 bruitages doux, boucle |
 | 012 | Le test assis-debout (espérance de vie) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 08 | `Video012` | — | — | — | v1 cartoon, 49 scènes, 12 bruitages doux, boucle |
 | 013 | Les cycles du sommeil (8 h et crevé) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 20 | `Video013` / `Video013Blanc` | — | — | — | v1 en 2 styles (cartoon + bonhommes blancs), 48 scènes, ~12 bruitages doux, boucle |
-| 014 | | 💡 Idée | | | | | | | |
+| 014 | Zéro traction après 6 mois (machines vs gros mouvements) | 🔍 Relecture | 9:16 (1080×1920) 30 i/s | 1 min 27 | `Video014` | — | — | — | v1 cartoon, 51 scènes, 12 bruitages doux, boucle |
+| 015 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
