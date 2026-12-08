@@ -32,5 +32,6 @@
 
 ## À faire / retours
 
-- [ ] Validation de la voix par l'utilisateur
+- [x] Retour 2026-12-08 : « trop ennuyant », il faut beaucoup plus de dynamisme → à appliquer pour la
+  prochaine vidéo (règles ajoutées dans `CLAUDE.md`), pas de régénération de celle-ci.
 - [ ] Motion design calé au mot près sur la voix (transcription Whisper)

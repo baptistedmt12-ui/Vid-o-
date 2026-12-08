@@ -80,6 +80,16 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
   Script tout fait : `python3 scripts/voix-off-elevenlabs.py videos/NNN-nom v1` (ne regénère pas un passage existant).
 - **Accroche (premières phrases) = priorité** : un passage par phrase, émotions très contrastées, pour retenir
   la personne qui scrolle (voir la vidéo 014).
+- **⚠️ Retour vidéo 014 : « trop ennuyant », il faut BEAUCOUP plus de dynamisme.** À appliquer dès la prochaine :
+  - presque plus de balises calmes ([calm], [reassuring], [sad], [knowingly]…) : énergie partout, sauf un très bref
+    contraste dans l'accroche ; préférer [excited], [energetic], [enthusiastic], [shouting], [hyped], [powerful] ;
+  - vitesse 1,2 partout (max de l'API), 1,1 au minimum pour un passage de suspense ;
+  - pauses entre passages très courtes (0,05 à 0,15 s), une seule pause plus longue avant une révélation ;
+  - phrases courtes, exclamations partout ;
+  - Maxime « Young and Casual » est étiquetée **calm** par ElevenLabs : proposer à l'utilisateur une voix
+    française plus énergique de la bibliothèque (ex. « Liam - Sharp, Professional and Energetic » FR
+    `EmZGlxI7QPvCEMOkFhB9`, « Maxime - Dynamic and Natural » `7Pm7442WzqlfkW9vjmO9`,
+    « Maxime - Smooth, Young and Rapid » `bXQo1zM8QRxtiiSoAsrd`) — seulement avec son accord.
 - **Ton très dynamique** (c'est du sport) : balises énergiques ([energetic], [excited], [powerful]…),
   points d'exclamation, mots clés en MAJUSCULES, stabilité 0.0 (mode Creative).
 - **Débit rapide** (Nicolas a été jugé trop lent) : pas de points de suspension, vitesse ~1,15 en moyenne,
