@@ -63,3 +63,7 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - Aperçu : `npm run dev`
 - Rendu : `npx remotion render <Composition> out/<nom>.mp4`
   (dans l'environnement cloud, ajouter `--browser-executable=/opt/pw-browsers/chromium`).
+
+## Crédits ElevenLabs (exigence de l'utilisateur)
+- Ne pas utiliser ElevenLabs (voix off, bruitages, musique) sans demande explicite : ça consomme ses crédits.
+  Par défaut : pas de voix off générée, bruitages/musique générés localement (ffmpeg/procédural).
