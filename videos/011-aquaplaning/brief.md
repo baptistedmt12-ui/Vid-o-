@@ -72,4 +72,4 @@
 ## Exports
 
 - `export/011-cartoon-v3.mp4` — 1 min 17, 1080×1920, 30 i/s, H.264 CRF 14, AAC 320 kb/s, 57 Mo.
-- `export/011-nuit-v5.mp4` — idem, voir taille dans SUIVI. (Anciennes versions dans l'historique Git.)
+- `export/011-nuit-v5.mp4` — idem, 30 Mo. (Anciennes versions dans l'historique Git.) (Anciennes versions dans l'historique Git.)
