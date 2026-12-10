@@ -61,3 +61,25 @@ Et j'avoue, j'ai accepté. Je lui ai même fait payer le double, parce que je sa
 Samedi soir, elle m'a envoyé une photo. Lui, sur le pas de sa porte, le gant à la main, les yeux rouges. Il l'avait enfilé. Il avait lu les trois mots. Il est resté vingt minutes sans parler.
 Elle ne m'a jamais dit ce qu'il avait répondu. Juste : « Merci. Maintenant, je peux passer à autre chose. »
 Ces trois mots, je ne vous les dirai pas. Mais vous, vous auriez écrit quoi ?
+
+## Script 4 — Le client méprisant (version retenue pour l'essai)
+
+**HOOK**
+Ce type a jeté son gant sur ma table et m'a dit : « Je te donne vingt dollars. Et s'il est pas comme neuf, je te mets une étoile partout. »
+
+**[TENSION 1]**
+Tu connais forcément quelqu'un comme lui. Le genre qui parle mal au serveur, qui claque des doigts à la caisse, et qui se croit au-dessus de tout le monde.
+Vingt dollars. Pour un Rawlings qui vaut deux mille dollars neuf.
+Je lui ai demandé pourquoi il était aussi pressé. Il m'a regardé de haut : « Toi, tu répares des gants. Moi, j'ai fait des études. »
+
+**[TENSION 2]**
+Et là, j'avoue, j'ai fait un truc pas très pro. Je lui ai dit que ce serait prêt dans trois semaines, alors que j'en avais pour deux jours. Juste pour le faire attendre.
+Sauf que le lendemain, il était devant ma porte. Le surlendemain aussi. Et le troisième jour, il est entré sans un mot, il s'est assis, et il a craqué.
+Ce gant, c'était celui de son fils. Seize ans. Ils ne se parlaient plus depuis un an, à cause d'une dispute bête. Aucun des deux ne voulait faire le premier pas.
+Et je suis sûr que toi aussi, t'as quelqu'un dans ta famille à qui tu parles plus pour une histoire comme ça.
+
+**[RÉSOLUTION]**
+Dimanche, son fils jouait un match. Il voulait y aller, pour la première fois. Et lui rendre son gant comme neuf, parce que dire pardon, lui, il savait pas faire.
+Je lui ai rendu le soir même. Vingt dollars, comme il avait dit.
+Le lundi, j'ai reçu une photo. Le fils sur le terrain, avec le gant. Et son père, dans les tribunes.
+Envoie cette vidéo à la personne à qui tu dois un pardon.
