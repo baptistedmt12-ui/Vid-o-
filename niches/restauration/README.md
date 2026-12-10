@@ -73,6 +73,14 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
   puis on **repart directement** dans l'histoire, sans pause. Ex. :
   « Beaucoup m'auraient dit que c'était une mauvaise idée… et sur le moment, je le pensais aussi. Dites-moi votre avis. »
 
+- **Mise à jour (10/12/2026) : ne plus répéter toujours « Dites-moi votre avis ».** Donner une raison de commenter
+  **sans jamais la demander**, en variant d'un script à l'autre (une seule technique par script) :
+  - **Faire deviner un chiffre** : « Je lui ai annoncé mon prix. Je vous le dis à la fin, mais vous allez halluciner. »
+  - **Une phrase du client qui choque**, sans commentaire du narrateur : les gens réagissent tout seuls.
+  - **Le narrateur avoue un truc discutable** : « Et j'avoue, j'ai gonflé le prix exprès. » (la moitié défend, l'autre juge).
+  - **Un détail volontairement faux ou contestable** (prix, durée irréaliste) : les gens adorent corriger.
+  - Une vraie question seulement **tout à la fin**, en dernier mot.
+
 ## Règle (vidéo 018)
 - **Jamais de plan de moins d'1 s** à l'écran (« on dirait un cut raté »). Les sources sont souvent déjà découpées
   toutes les 1-2 s : détecter leurs coupes et caler chaque extrait **à l'intérieur d'un seul plan de la source**.
