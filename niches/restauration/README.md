@@ -77,6 +77,13 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
   seul fil, sans couper l'histoire. Le narrateur ne parle pas de lui (pas de « j'avoue, j'ai eu une mauvaise
   pensée »). Les points à améliorer s'intègrent dans l'histoire, sans en changer la forme.
 
+## Montage « retravaillé à fond » (demande du 11/12/2026, à tester sur la prochaine vidéo)
+- Les vidéos s'arrêtent net après 2-3 h (ex. 026 : 2 600 vues la 2e heure, puis ~10/h) malgré de bonnes stats :
+  probable détection de contenu repris. Le son n'est pas en cause (inaudible ou coupé par l'utilisateur).
+- Prochaine vidéo : la faire ressembler le moins possible à l'original. Zooms progressifs et zooms rapides,
+  faux « autres angles » (plan large / serré / décalé tirés du même plan), légère rotation, changements de vitesse,
+  étalonnage différent, miroirs, ordre recomposé. Les règles habituelles restent valables.
+
 ## Règle (vidéo 018)
 - **Jamais de plan de moins d'1 s** à l'écran (« on dirait un cut raté »). Les sources sont souvent déjà découpées
   toutes les 1-2 s : détecter leurs coupes et caler chaque extrait **à l'intérieur d'un seul plan de la source**.
