@@ -73,6 +73,10 @@ Et toi, tu l'aurais gardé… ou tu l'aurais donné à un musée ? Dis-le en com
   puis on **repart directement** dans l'histoire, sans pause. Ex. :
   « Beaucoup m'auraient dit que c'était une mauvaise idée… et sur le moment, je le pensais aussi. Dites-moi votre avis. »
 
+- **Forme des scripts (retour du 11/12/2026) : garder la forme d'avant.** On raconte uniquement l'anecdote, d'un
+  seul fil, sans couper l'histoire. Le narrateur ne parle pas de lui (pas de « j'avoue, j'ai eu une mauvaise
+  pensée »). Les points à améliorer s'intègrent dans l'histoire, sans en changer la forme.
+
 ## Règle (vidéo 018)
 - **Jamais de plan de moins d'1 s** à l'écran (« on dirait un cut raté »). Les sources sont souvent déjà découpées
   toutes les 1-2 s : détecter leurs coupes et caler chaque extrait **à l'intérieur d'un seul plan de la source**.
