@@ -12,7 +12,7 @@ Chaque samedi, elle était dans les tribunes. Au premier rang, avec un thermos d
 Et puis un hiver, elle est tombée malade. Six mois plus tard, il n'y avait plus personne au premier rang.
 
 **[TENSION 2]**
-Au match suivant, sa fille n'y est pas allée. Le gant est resté deux ans dans le coffre de la voiture,. Sous la pluie. Le cuir a craqué, les lacets ont pourri.
+Au match suivant, sa fille n'y est pas allée. Le gant est resté deux ans dans le coffre de la voiture, sous la pluie. Le cuir a craqué, les lacets ont pourri.
 Un jour, son père lui en a parlé. Elle lui a répondu une seule phrase : « Jette-le. De toute façon, plus personne ne viendra me regarder. »
 Il ne l'a pas jeté. Il me l'a apporté, sans rien lui dire. Trois semaines plus tard, elle allait avoir seize ans.
 Tout le monde a chez soi un objet comme ça. Un objet qu'on n'arrive ni à jeter, ni à regarder.
