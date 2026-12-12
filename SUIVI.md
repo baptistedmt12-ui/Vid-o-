@@ -40,7 +40,8 @@ Ce fichier regroupe trois choses :
 | 024 | Gant bleu Rawlings (restauration) | 🔍 Relecture | 9:16 (720p→1080p) 30 i/s | 1 min 02 + 7,6 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 143 Mo via LFS |
 | 025 | Gant Rawlings beige (restauration) | 🔍 Relecture | 9:16 (720p→1080p) 30 i/s | 1 min 03 + 6,7 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 125 Mo via LFS |
 | 026 | Gant de receveur Rawlings (restauration) | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 03 + 7,6 s | — (ffmpeg) | — | — | — | montage v1 visuel, son d'origine, 211 Mo via LFS |
-| 027 | | 💡 Idée | | | | | | | |
+| 027 | Gant rose et beige (restauration) — TEST montage retravaillé | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 01 + 7,5 s | — (Python/OpenCV + ffmpeg) | — | — | — | zooms, faux angles, vitesses, étalonnage ; 256 Mo via LFS |
+| 028 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées
 
