@@ -20,3 +20,4 @@ videos/025-gant-beige-blanc/export/025-v1.mp4 filter=lfs diff=lfs merge=lfs -tex
 videos/026-gant-marron/export/026-v1.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/027-gant-rose-beige/export/027-v1.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/028-gant-noir-wilson/export/028-v1.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/030-portefeuille-ballon-foot-us/export/030-v1.mp4 filter=lfs diff=lfs merge=lfs -text

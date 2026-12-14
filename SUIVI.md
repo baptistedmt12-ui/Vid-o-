@@ -43,6 +43,7 @@ Ce fichier regroupe trois choses :
 | 027 | Gant rose et beige (restauration) — TEST montage retravaillé | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 01 + 7,5 s | — (Python/OpenCV + ffmpeg) | — | — | — | zooms, faux angles, vitesses, étalonnage ; 256 Mo via LFS |
 | 028 | Gant noir Wilson A2000 (restauration) — montage retravaillé | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 01 + 8,5 s | — (Python/OpenCV + ffmpeg) | — | — | — | même recette que la 027 ; 247 Mo via LFS |
 | 029 | Top 3 voitures < 5000 € jeunes permis (voix off + images) | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 06 | — (ffmpeg, skill voix off) | — | — | — | photos Wikimedia + vidéos Pixabay ; 62 Mo |
+| 030 | Portefeuille taillé dans un ballon de foot US (nouvelle niche fabrication) — montage retravaillé | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 01 | — (Python/OpenCV + ffmpeg) | — | — | — | moteur de la 028 + ralentis fondus ; rush de 60 s entièrement utilisé, pas de bonus ; 107 Mo via LFS |
 
 ### Banque d'idées
 
