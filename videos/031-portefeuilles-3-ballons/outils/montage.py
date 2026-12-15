@@ -3,7 +3,8 @@ ballon NFL avec puce). Même moteur que la 030 (recadrage en mouvement, faux 2e 
 sans logo ni texte, étalonnage commun qui rapproche les 3 sources). Les étapes des 3 ballons sont entremêlées dans
 l'ordre de fabrication. Aucun plan où le créateur parle face caméra. Son : bruits d'atelier des vidéos B et C ;
 la vidéo A est muette ici (sa voix en anglais court sur tous ses plans).
-Les rushes sans visage ne font que ~43 s : ralentis doux (×0,6 à ×0,8) pour atteindre 1 min - 1 min 05.
+v2 : tout à vitesse normale (pas de ralenti) ; on garde les passages où il tient le ballon, le cuir ou les
+portefeuilles, on écarte ceux où il parle juste face caméra.
 Usage (depuis la racine du dépôt) : python3 videos/031-portefeuilles-3-ballons/outils/montage.py"""
 import math, os, subprocess, tempfile
 import numpy as np
@@ -12,7 +13,7 @@ import cv2
 D = "videos/031-portefeuilles-3-ballons"
 SRCS = {"A": "A-seahawks-nfl", "B": "B-ohio-state", "C": "C-nfl-puce"}
 MUET = {"A"}
-OUT = f"{D}/export/031-v1.mp4"
+OUT = f"{D}/export/031-v2.mp4"
 W, H, FPS = 1080, 1920, 30
 
 
@@ -26,35 +27,42 @@ def S(z, cx=0.5, cy=0.5, rot=0.0):
 
 # (source, début, fin, miroir, vitesse, cadrage, note)
 PLANS = [
-    ("C", 15.0, 16.35, False, 0.6, Z(1.32, 1.15, .45, .4, .47, .42), "ACCROCHE : la puce cachée dans le ballon"),
-    ("B", 12.17, 12.77, False, 0.6, S(1.2, .5, .45), "TEASER : le portefeuille fini avec les billets"),
-    ("B", 0.0, 1.47, False, 0.7, Z(1.12, 1.28, .5, .35, .5, .33), "le ballon Ohio State"),
-    ("C", 3.8, 4.93, False, 0.7, S(1.2, .5, .4), "le ballon NFL"),
-    ("C", 4.93, 6.33, False, 0.7, Z(1.15, 1.3, .5, .4, .5, .4), "la lame entre dans la couture"),
-    ("B", 1.47, 2.1, False, 0.6, S(1.25, .5, .4), "on coupe les lacets"),
-    ("C", 6.33, 8.53, False, 0.65, S(1.15, .5, .4, 1.2), "on ouvre la couture"),
-    ("B", 2.1, 3.23, False, 0.7, Z(1.15, 1.3, .5, .45, .5, .45), "on retire la doublure"),
-    ("C", 8.53, 9.7, False, 0.7, Z(1.3, 1.15, .5, .45, .5, .45), "on sort la vessie"),
-    ("C", 9.7, 10.8, True, 0.7, S(1.2, .5, .45), "MIROIR (sans logo) : la vessie"),
-    ("C", 10.8, 12.8, True, 0.65, Z(1.12, 1.28, .5, .5, .5, .45), "MIROIR (sans logo) : on cherche la puce"),
-    ("C", 12.8, 14.77, False, 0.65, S(1.35, .5, .45, -1.2), "on découpe autour de la puce (faux 2e angle)"),
-    ("A", 5.4, 7.57, True, 0.75, Z(1.15, 1.3, .5, .55, .5, .55), "MIROIR (sans logo) : le cuir trempe"),
-    ("B", 3.23, 3.9, False, 0.6, S(1.2, .5, .45), "le cuir dans l'eau rouge"),
-    ("A", 7.57, 9.0, False, 0.7, Z(1.12, 1.28, .5, .4, .5, .4), "le gabarit Seahawks"),
-    ("A", 9.0, 10.5, False, 0.7, S(1.2, .5, .45), "le gabarit NFL"),
-    ("B", 3.9, 5.13, True, 0.7, Z(1.15, 1.3, .5, .3, .5, .3), "MIROIR (machine) : la presse"),
-    ("A", 10.5, 12.0, False, 0.7, Z(1.12, 1.28, .5, .45, .5, .5), "la presse s'abaisse"),
-    ("A", 12.0, 14.53, False, 0.65, S(1.15, .5, .5), "les petites découpes"),
-    ("B", 5.13, 5.85, False, 0.6, Z(1.3, 1.15, .5, .5, .5, .5), "on marque le cuir"),
-    ("A", 14.53, 17.43, False, 0.75, Z(1.12, 1.28, .5, .55, .5, .6), "la colle"),
-    ("A", 17.43, 19.2, True, 0.7, S(1.15, .5, .5), "MIROIR (sans logo) : la couture à la main"),
-    ("B", 6.2, 7.5, False, 0.7, S(1.2, .4, .4), "la couture"),
-    ("A", 19.2, 20.9, True, 0.7, S(1.35, .5, .5, 1.2), "MIROIR (sans logo) : couture (faux 2e angle serré)"),
-    ("B", 7.5, 9.27, False, 0.7, Z(1.15, 1.3, .45, .5, .45, .5), "SÉQUENCE : la tranche"),
-    ("B", 9.27, 10.37, False, 0.7, S(1.2, .4, .5), "le ponçage"),
-    ("B", 10.37, 11.57, False, 0.7, Z(1.3, 1.15, .5, .5, .5, .5), "la tranche finie"),
-    ("B", 11.57, 12.17, False, 0.6, S(1.2, .5, .5), "le côté Nike"),
-    ("B", 12.77, 13.9, False, 0.7, Z(1.12, 1.25, .5, .6, .5, .6), "RÉSULTAT FINAL posé sur la table"),
+    ("C", 4.93, 6.33, False, 1.0, Z(1.30, 1.15, .5, .42, .5, .42), "ACCROCHE : la lame entre dans la couture"),
+    ("A", 32.37, 34.0, False, 1.0, Z(1.30, 1.18, .5, .55, .5, .55), "TEASER : les trois portefeuilles finis"),
+    ("A", 0.0, 1.47, False, 1.0, Z(1.12, 1.28, .5, .45, .5, .45), "le ballon des Seahawks"),
+    ("A", 1.47, 2.73, False, 1.0, S(1.2, .5, .45), "deux ballons NFL"),
+    ("B", 0.0, 1.47, False, 1.0, Z(1.12, 1.28, .5, .35, .5, .33), "le ballon Ohio State"),
+    ("C", 3.8, 4.93, False, 1.0, S(1.2, .5, .4), "le ballon NFL"),
+    ("C", 6.33, 8.53, False, 1.0, S(1.15, .5, .4, 1.2), "on ouvre la couture"),
+    ("B", 1.47, 3.23, False, 1.0, Z(1.15, 1.3, .5, .45, .5, .45), "SÉQUENCE : lacets coupés, doublure retirée"),
+    ("A", 2.73, 5.4, False, 1.0, Z(1.12, 1.28, .5, .5, .5, .55), "on sépare la doublure du cuir"),
+    ("C", 8.53, 9.7, False, 1.0, Z(1.3, 1.15, .5, .45, .5, .45), "on sort la vessie"),
+    ("C", 9.7, 10.8, True, 1.0, S(1.2, .5, .45), "MIROIR (sans logo) : la vessie"),
+    ("C", 10.8, 12.8, True, 1.0, Z(1.12, 1.28, .5, .5, .5, .45), "MIROIR (sans logo) : on cherche la puce"),
+    ("C", 12.8, 14.77, False, 1.0, S(1.35, .5, .45, -1.2), "on découpe autour de la puce (faux 2e angle)"),
+    ("C", 14.77, 16.3, False, 1.0, Z(1.15, 1.3, .45, .42, .45, .4), "la puce dans la main"),
+    ("A", 5.4, 7.57, True, 1.0, Z(1.15, 1.3, .5, .55, .5, .55), "MIROIR (sans logo) : le cuir trempe"),
+    ("B", 3.23, 5.13, False, 1.0, S(1.2, .5, .45), "SÉQUENCE : l'eau rouge, la presse"),
+    ("A", 7.57, 9.0, False, 1.0, Z(1.12, 1.28, .5, .4, .5, .4), "le gabarit Seahawks"),
+    ("A", 9.0, 10.5, False, 1.0, S(1.2, .5, .45), "le gabarit NFL"),
+    ("A", 10.5, 12.0, True, 1.0, Z(1.12, 1.28, .5, .45, .5, .5), "MIROIR (machine) : la presse s'abaisse"),
+    ("A", 12.0, 14.53, False, 1.0, S(1.15, .5, .5), "les petites découpes"),
+    ("B", 5.13, 6.18, False, 1.0, Z(1.3, 1.15, .5, .5, .5, .5), "on marque le cuir"),
+    ("A", 14.53, 17.43, False, 1.0, Z(1.12, 1.28, .5, .55, .5, .6), "la colle"),
+    ("A", 17.43, 19.2, True, 1.0, S(1.15, .5, .5), "MIROIR (sans logo) : la couture à la main"),
+    ("B", 6.2, 7.5, False, 1.0, S(1.2, .4, .4), "la couture"),
+    ("A", 19.2, 20.9, True, 1.0, S(1.35, .5, .5, 1.2), "MIROIR (sans logo) : couture (faux 2e angle serré)"),
+    ("B", 7.5, 9.27, False, 1.0, Z(1.15, 1.3, .45, .5, .45, .5), "SÉQUENCE : la tranche"),
+    ("B", 9.27, 10.37, False, 1.0, S(1.2, .4, .5), "le ponçage"),
+    ("B", 10.37, 11.57, False, 1.0, Z(1.3, 1.15, .5, .5, .5, .5), "la tranche finie"),
+    ("A", 21.05, 22.6, False, 1.0, Z(1.15, 1.3, .5, .55, .5, .55), "le porte-clés NFL"),
+    ("A", 22.6, 24.0, False, 1.0, S(1.25, .5, .58), "porte-clés et portefeuille"),
+    ("A", 24.0, 25.6, False, 1.0, Z(1.3, 1.15, .5, .58, .5, .58), "le portefeuille Seahawks"),
+    ("A", 25.6, 28.1, False, 1.0, S(1.2, .5, .58), "le côté NFL, les cartes"),
+    ("B", 11.57, 12.77, False, 1.0, S(1.2, .5, .5), "SÉQUENCE : le côté Nike, les billets"),
+    ("A", 28.2, 30.2, False, 1.0, Z(1.12, 1.25, .5, .58, .5, .6), "les autres portefeuilles"),
+    ("A", 30.2, 32.37, False, 1.0, S(1.2, .5, .6), "Michigan et LSU"),
+    ("B", 12.77, 13.9, False, 1.0, Z(1.12, 1.25, .5, .6, .5, .6), "RÉSULTAT FINAL posé sur la table"),
 ]
 GRADE = ("eq=contrast=1.08:saturation=1.10:gamma=0.98,"
          "colorbalance=rs=-0.02:bs=0.03:rh=0.02:bh=-0.02,"

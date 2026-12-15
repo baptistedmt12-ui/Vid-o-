@@ -29,3 +29,8 @@ vidéos pour que ce soit cohérent, sachant que ce n'est pas le même ballon pou
   main, puis le portefeuille fini avec les billets. Aucun passage face caméra (vérifié sur planche). Les rushes sans
   visage ne font que ~43 s : ralentis fondus ×0,6 à ×0,75 pour atteindre 60,7 s. Son : bruits d'atelier de B et C,
   silence sur les plans de A (voix anglaise). Export `export/031-v1.mp4` (97 Mo, commit normal).
+- 15/12/2026 — v2 : retours « les ralentis baissent la qualité » et « le premier plan n'est pas accrocheur ».
+  Tout à vitesse normale ; on garde les passages où il tient le ballon, le cuir ou les portefeuilles (on voit sa tête,
+  pas grave), on écarte ceux où il parle juste face caméra. Accroche : la lame entre dans la couture, puis les trois
+  portefeuilles finis ; la puce arrive à sa place, quand on la sort de la vessie. 36 plans, 60,1 s.
+  Export `export/031-v2.mp4` (107 Mo, Git LFS). v1 retirée.
