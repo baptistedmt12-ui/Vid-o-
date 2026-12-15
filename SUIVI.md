@@ -44,6 +44,7 @@ Ce fichier regroupe trois choses :
 | 028 | Gant noir Wilson A2000 (restauration) — montage retravaillé | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 01 + 8,5 s | — (Python/OpenCV + ffmpeg) | — | — | — | même recette que la 027 ; 247 Mo via LFS |
 | 029 | Top 3 voitures < 5000 € jeunes permis (voix off + images) | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 06 | — (ffmpeg, skill voix off) | — | — | — | photos Wikimedia + vidéos Pixabay ; 62 Mo |
 | 030 | Portefeuille taillé dans un ballon de foot US (nouvelle niche fabrication) — montage retravaillé | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 01 | — (Python/OpenCV + ffmpeg) | — | — | — | moteur de la 028 + ralentis fondus ; rush de 60 s entièrement utilisé, pas de bonus ; 107 Mo via LFS |
+| 031 | Mélange de 3 portefeuilles en ballon de foot US (NFL/Seahawks, Ohio State, ballon à puce) | 🔍 Relecture | 9:16 1080p 30 i/s | 1 min 01 | — (Python/OpenCV + ffmpeg) | — | — | — | moteur de la 030 multi-sources, sans les passages face caméra ; 97 Mo |
 
 ### Banque d'idées
 
