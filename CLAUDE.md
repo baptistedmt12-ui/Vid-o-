@@ -80,6 +80,18 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - Ne rien placer dans les zones de l'interface TikTok (voir `videos/README.md`) :
   haut ~280 px, droite au-delà de ~900 px, bas à partir de ~1450 px.
 
+## Style « conseil de conduite en 3D » (vidéo 024, d'après un exemple de l'utilisateur)
+- 1:00 à 1:05, mannequin de crash-test jaune + voiture rouge en 3D, un plan toutes les 2 s environ, voix Maxime énergique.
+- Structure : situation choc → « Tu fais quoi ? » → 3 mauvaises réactions (étiquette blanche, puis rouge « ✕ FAUX »)
+  → « Garde bien cette vidéo » → gestes numérotés (étiquettes vertes, compteurs sombres) → « Envoie ça » + question.
+- **Bruitages plus discrets que dans l'exemple** (environ −31 LUFS sous une voix à −20 LUFS).
+- Outils : `scripts/3d-conduite/lib.py` (décors, voiture, camion, mannequin, habitacle ; `pip install bpy`),
+  `plans_pneu.py` (un plan = une fonction), `bruitages_pneu.py`, `scripts/mots_script.py` (sous-titres au mot près).
+- Fichiers 3D à retélécharger dans `$ASSETS` : `CarConcept.glb` (Khronos glTF Sample Assets), `sky.hdr`
+  (Poly Haven, kloofendal_48d), `asphalt_diff.jpg` et `asphalt_disp.jpg` (Poly Haven, asphalt_02).
+- Rendu Cycles 720×1280, 4 échantillons + débruitage : ~5 s/image, **un seul processus à la fois** (deux = plus lent),
+  soit 2 à 3 h pour une minute, en arrière-plan ; le rendu reprend là où il s'est arrêté.
+
 ## Rendu
 - Aperçu : `npm run dev`
 - Rendu : `npx remotion render <Composition> out/<nom>.mp4`
