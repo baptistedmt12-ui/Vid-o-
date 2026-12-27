@@ -84,7 +84,7 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - 1:00 à 1:05, mannequin de crash-test jaune + voiture rouge en 3D, un plan toutes les 2 s environ, voix Maxime énergique.
 - Structure : situation choc → « Tu fais quoi ? » → 3 mauvaises réactions (étiquette blanche, puis rouge « ✕ FAUX »)
   → « Garde bien cette vidéo » → gestes numérotés (étiquettes vertes, compteurs sombres) → « Envoie ça » + question.
-- **Bruitages plus discrets que dans l'exemple** (environ −31 LUFS sous une voix à −20 LUFS).
+- **Bruitages plus discrets que dans l'exemple** (environ −36 LUFS sous une voix à −20 LUFS).
 - Outils : `scripts/3d-conduite/lib.py` (décors, voiture, camion, mannequin, habitacle ; `pip install bpy`),
   `plans_pneu.py` (un plan = une fonction), `bruitages_pneu.py`, `scripts/mots_script.py` (sous-titres au mot près).
 - Fichiers 3D à retélécharger dans `$ASSETS` : `CarConcept.glb` (Khronos glTF Sample Assets), `sky.hdr`

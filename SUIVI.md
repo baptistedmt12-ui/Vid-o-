@@ -37,7 +37,7 @@ Ce fichier regroupe trois choses :
 | 021 | Les gamins qui poussent la voiture | 🔍 Relecture | 9:16 (1080×1920) | 61 s | `Video021` | — | — | — | v1 : voix Maxime, hook n° 5 |
 | 022 | Nettoyage BMW R 1250 GS Adventure | 🔍 Relecture | 9:16 (1080×1920) | 64 s | `Video022` | 2026-11-30 | — | — | v1 : remontage seul (plans < 5 s), son d'origine, aucun texte |
 | 023 | Nettoyage Kawasaki ZX-10R | 🔍 Relecture | 9:16 (1080×1920) | 61 s | `Video023` | 2026-12-02 | — | — | v1 : remontage seul très dynamique (plans < 2,5 s), son d'origine, aucun texte |
-| 024 | Pneu éclaté sur l'autoroute (3D) | 🎬 En cours | 9:16 (1080×1920) | 62 s | `Video024` | 2026-12-27 | — | — | v1 : conseil de conduite en 3D (mannequin), voix Maxime, sous-titres mot à mot, bruitages discrets |
+| 024 | Pneu éclaté sur l'autoroute (3D) | 🔍 Relecture | 9:16 (1080×1920) | 62 s | `Video024` | 2026-12-27 | — | — | v1 : conseil de conduite en 3D (mannequin), voix Maxime, sous-titres mot à mot, bruitages discrets |
 | 025 | | 💡 Idée | | | | | | | |
 
 ### Banque d'idées

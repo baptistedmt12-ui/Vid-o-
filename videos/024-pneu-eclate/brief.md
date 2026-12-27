@@ -1,6 +1,6 @@
 # Vidéo 024 — « Ton pneu éclate à 130, tu fais quoi ? »
 
-- **Statut :** 🎬 En cours (rendu 3D)
+- **Statut :** 🔍 Relecture
 - **Format :** 9:16 (1080×1920, 30 i/s)
 - **Durée :** 62,4 s
 - **Plateforme :** TikTok
