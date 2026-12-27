@@ -20,7 +20,7 @@ def dark_set(key=60, rim=90, col=(1, .95, .88), rc=(.45, .65, 1)):
     reset(); studio(); area((-.9, -.1, 1.1), (0, 0, 0), key*.35, .6, col); area((1.0, .5, .9), (0, 0, 0), rim*.35, .4, rc); area((.2, 1.3, .8), (0, 0, .1), key*.16, .8, (1, 1, 1))
 def vis(o, on):
     if 's0' not in o: o['s0'] = list(o.scale)
-    o.scale = [v*(1 if on else 1e-4) for v in o['s0']]
+    o.scale = [v*(1 if on else 1e-4) for v in o['s0']]; o.hide_render = not on
 def chunks(n, o, seed, g=9.8):
     rnd = random.Random(seed); m = noise_mat('eclats', (.012, .012, .013), (.03, .03, .03), 30, .9, .4); L = []
     for i in range(n):
@@ -194,7 +194,7 @@ def s18():
     road(seed=13); c = Car(); c.blow('FrontL'); w = Car(WHITE, metal=.2, driver=False); tr = truck(); cam = Cam(29); dx = lambda t: -3.35*ramp(t, 1.0, 2.75)
     def up(t, f):
         y = -(15*t-1.2*t*t); c.root.location = (dx(t), y, 0); yaw = (dx(t+.03)-dx(t-.03))/.06; c.root.rotation_euler = (0, 0, R(4.2*yaw)); c.tilt_flat(1); c.set_spin(11*t); c.blink((t*2.4) % 1 < .55); w.root.location = (3.5, y+7-9*t, 0); w.set_spin(W*t); tr.location = (3.5, y+24-4*t, 0)
-        k = ease(t/2.9); cam.at((lerp(3.0, .3, k), y+lerp(7.6, 7.2, k), lerp(2.0, 3.0, k)), (lerp(.2, -2.2, k), y-1.5, .55), shake=.008, f=f)
+        k = ease(t/2.9); cam.at((lerp(3.0, .3, k), y+lerp(7.6, 7.2, k), lerp(2.0, 3.0, k)), (lerp(.2, -2.9, k), y-1.5, .55), shake=.008, f=f)
     return up
 def s19():
     road(seed=13); c = Car(); c.blow('FrontL'); tf = traffic([(GREY, 0, 30, 30), (WHITE, 3.5, 12, 34)]); cam = Cam(28); Y = lambda t: 5.5*(1-ease(clamp(t/1.6)**.7)); c.braking(True)

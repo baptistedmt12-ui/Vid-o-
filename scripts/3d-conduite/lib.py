@@ -93,6 +93,12 @@ def puff_mat(col=(.75, .75, .77), dens=.5):
     L.new(c.outputs[0], mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(d.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0])
     return m
 
+def halo_mat(col=(1, .33, .02)):
+    """halo lumineux additif (clignotants)"""
+    m = bpy.data.materials.new('halo'); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); t = N.new('ShaderNodeBsdfTransparent'); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*col, 1); ad = N.new('ShaderNodeAddShader')
+    tc = N.new('ShaderNodeTexCoord'); ln = N.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; mr = N.new('ShaderNodeMapRange'); mr.inputs[1].default_value = 1.; mr.inputs[2].default_value = 0.; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 3.; k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.name = 'force'; k.inputs[1].default_value = 0
+    L.new(tc.outputs['Object'], ln.inputs[0]); L.new(ln.outputs['Value'], mr.inputs[0]); L.new(mr.outputs[0], pw.inputs[0]); L.new(pw.outputs[0], k.inputs[0]); L.new(k.outputs[0], e.inputs[1]); L.new(t.outputs[0], ad.inputs[0]); L.new(e.outputs[0], ad.inputs[1]); L.new(ad.outputs[0], o.inputs[0]); return m
+
 # ---------- maillages ----------
 def mesh(name, v, f, m=None, parent=None, loc=(0, 0, 0), smooth=False):
     me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
@@ -284,6 +290,11 @@ class Car:
         if not ghost:   # clignotants avant (le modèle n'en a pas)
             s.lampm = mat('cligno', (.9, .3, .02), .3)
             for x in(-1, 1): s.lamps.append(box((.16, .02, .035), s.lampm, s.body, (x*.86, -2.2, .50), .008, (0, 0, x*R(38))))
+            s.halo = halo_mat()
+            for x in(-1, 1):
+                s.lamps.append(box((.24, .03, .07), s.lampm, s.body, (x*.70, 1.93, .60), .012, (0, 0, -x*R(14))))
+                for y, z, w in((2.06, .60, .34), (-2.34, .50, .26)):
+                    h = mesh('halo', [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [(0, 1, 2, 3)], s.halo, s.body); h.location = (x*(.70 if y > 0 else .88), y, z); h.scale = (w,)*3; h.visible_shadow = False
         s.doorR = get('BodyDoorRColor1'); s.doorL = get('BodyDoorLColor1'); s.dq = {d: d.matrix_basis.copy() for d in(s.doorR, s.doorL)}
         s.flat = None
         s.driver = Dummy(s.body, .78) if driver and not ghost else None
@@ -294,7 +305,7 @@ class Car:
     def set_spin(s, a, skip=()):
         for k, o in s.spin.items():
             if k not in skip: o.rotation_euler = (a, 0, 0)
-    def blink(s, on): c = (1, .33, .01); set_emit(s.sig, c, 26 if on else .4); set_emit(s.lampm, c, 40 if on else .1)
+    def blink(s, on): c = (1, .33, .01); set_emit(s.sig, c, 26 if on else .4); set_emit(s.lampm, c, 9 if on else .1); s.halo.node_tree.nodes['force'].inputs[1].default_value = 2.2 if on else 0
     def braking(s, on): set_emit(s.brake, (1, .02, .01), 16 if on else 1.6)
     def blow(s, k='FrontR', seed=3):
         """pneu déchiqueté : lambeaux autour de la jante"""
