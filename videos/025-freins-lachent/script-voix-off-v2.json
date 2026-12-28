@@ -1,0 +1,47 @@
+[
+ {
+  "texte": "Tu descends un col de montagne, tu freines, et là, plus rien. La pédale s'enfonce dans le vide. Tu fais quoi ?",
+  "stabilite": 0.4,
+  "style": 0.15
+ },
+ {
+  "texte": "Certains disent : je coupe le contact. Faux ! Ta direction devient très dure, et ton volant peut se bloquer. D'autres disent : je tire le frein à main d'un coup. Faux !",
+  "stabilite": 0.42,
+  "style": 0.12
+ },
+ {
+  "texte": "La voiture glisse de l'arrière, et tu pars en tête-à-queue. Et beaucoup disent : je passe au point mort. Encore pire !",
+  "stabilite": 0.42,
+  "style": 0.12
+ },
+ {
+  "texte": "Plus rien ne retient la voiture, et elle accélère toute seule.",
+  "stabilite": 0.42,
+  "style": 0.12
+ },
+ {
+  "texte": "Garde bien cette vidéo, ces cinq gestes peuvent te sauver la vie. D'abord, pompe sur la pédale, vite et fort.",
+  "stabilite": 0.5,
+  "style": 0.05
+ },
+ {
+  "texte": "La pression peut revenir en quelques coups. Ensuite, rétrograde, une vitesse à la fois.",
+  "stabilite": 0.5,
+  "style": 0.05
+ },
+ {
+  "texte": "C'est le moteur qui va retenir la voiture. Maintenant, tire le frein à main tout doucement, et relâche si ça glisse. En même temps, allume tes feux de détresse et klaxonne, pour prévenir tout le monde devant toi.",
+  "stabilite": 0.5,
+  "style": 0.05
+ },
+ {
+  "texte": "Et si ça ne suffit pas, cherche la voie de détresse. C'est un grand lit de graviers, fait exprès pour t'arrêter. Vise le milieu, tiens ton volant bien droit, et laisse la voiture s'enfoncer.",
+  "stabilite": 0.48,
+  "style": 0.08
+ },
+ {
+  "texte": "Et surtout, en descente, ne garde jamais le pied sur le frein. Tes freins chauffent, ça sent le brûlé, et ils peuvent te lâcher d'un coup. Envoie ça à quelqu'un qui part à la montagne. Et toi, tu aurais fait quoi ?",
+  "stabilite": 0.48,
+  "style": 0.08
+ }
+]

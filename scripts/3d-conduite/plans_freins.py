@@ -4,7 +4,8 @@ from lib import *
 import plans_pneu as PP
 from plans_pneu import traffic, dark_set, vis, sparks, spin_puffs, pedals, GREY, WHITE, GRAPH, BLUE
 V = 25.; W = .36*V/.38
-T = dict(p01=0, p02=1.4, p03=4.15, p04=5.7, p05=7.95, p06=9.62, p07=11.05, p08=14.2, p09=17.55, p10=19.72, p11=21.75, p12=23.32, p13=26.35, p14=28.38, p15=30.44, p16=33.0, p17=35.04, p18=37.32, p19=39.06, p20=40.85, p21=43.62, p22=46.14, p23=48.72, p24=50.58, p25=52.28, p26=54.95, p27=57.1, p28=58.64, fin=63.0)
+T = dict(p01=0, p02=1.5, p03=4.35, p04=6.0, p05=7.98, p06=9.78, p07=11.2, p08=13.65, p09=16.85, p10=18.62, p11=20.9, p12=22.7, p13=25.95, p14=28.7, p15=30.6, p16=32.95, p17=34.85, p18=37.1, p19=38.55, p20=40.4, p21=43.15, p22=45.4, p23=48.2, p24=50.1, p25=51.85, p26=54.75, p27=56.85, p28=58.15, fin=62.4)   # v2, calé sur la voix v2
+DEC = dict(p07=.5, p09=.1)   # secondes sautées au début d'un plan pour garder le geste calé sur le mot
 K = list(T); DUR = {a: T[b]-T[a] for a, b in zip(K, K[1:])}
 def col(**k): reset(); montagne(**k)
 def camion(): tr = truck(); m = mat('feuxr', (1, .02, .01), .4, emit=6); [box((.32, .05, .16), m, tr, (x, 15.84, 1.05), .02) for x in(-1, 1)]; box((2.3, .04, 2.5), mat('porte', (.6, .61, .63), .4), tr, (0, 15.82, 2.7), .02); return tr
@@ -108,10 +109,10 @@ def p12():
         y = -V*t; suivre(c, y); c.set_spin(W*t); tf(t); k = ease(t/3.05); a = R(lerp(-28, -78, k)); r = lerp(7.6, 6.0, k); cam.at((r*math.cos(a)*.78, y+r*math.sin(a), lerp(2.5, 1.05, k)), (0, y, .75), shake=.007, f=f)
     return up
 def p13():
-    P, e, s = pedals(); cam = Cam(33); ts = [.62, .98, 1.30, 1.58, 1.84]
+    P, e, s = pedals(); cam = Cam(33); ts = [.62, .98, 1.30, 1.58, 1.84, 2.16, 2.44, 2.70]
     def up(t, f):
         k = ramp(t, 0, .4); hit = 0
-        for i, a in enumerate(ts): am = 1-.13*i; hit += am*(ramp(t, a-.1, a)-ramp(t, a+.08, a+.2))
+        for i, a in enumerate(ts): am = max(.48, 1-.13*i); hit += am*(ramp(t, a-.1, a)-ramp(t, a+.08, a+.2))
         P['frein'].rotation_euler = (R(-21*hit), 0, 0); e.location = (.1, lerp(.16, lerp(-.02, -.15, hit), k), lerp(.1, lerp(.105, .042, hit), k)); e.rotation_euler = (R(lerp(4, lerp(-20, -15, hit), k)), 0, 0); s.rotation_euler = (R(lerp(-22, lerp(-10, -23, hit), k)), 0, 0); q = ease(t/2); cam.at((lerp(-.42, -.30, q), lerp(.50, .44, q), lerp(.26, .2, q)), (.06, -.13, .06), shake=.0012+.004*hit, f=f, roll=4)
     return up
 def p14():
@@ -214,5 +215,6 @@ def p28():
     return up
 
 if __name__ == '__main__':
-    n, out = sys.argv[1:3]; u = globals()[n](); only = [min(int(float(x)*FPS), round(DUR[n]*FPS)-1) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else None
-    N = round(T[K[K.index(n)+1]]*FPS)-round(T[n]*FPS); render(N/FPS, u, out, only)
+    n, out = sys.argv[1:3]; u = globals()[n](); d = round(DEC.get(n, 0)*FPS); N = round(T[K[K.index(n)+1]]*FPS)-round(T[n]*FPS)
+    only = [min(int(float(x)*FPS), d+N-1) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else range(d, d+N)
+    render((d+N)/FPS, u, out, only)   # images numérotées en temps local du plan : seules les manquantes sont rendues

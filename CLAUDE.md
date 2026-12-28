@@ -101,13 +101,23 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
   (dans l'environnement cloud, ajouter `--browser-executable=/opt/pw-browsers/chromium`).
 
 ## Voix off de synthèse (quand l'utilisateur la demande)
+- **CONTRÔLE OBLIGATOIRE AVANT MONTAGE (exigence de l'utilisateur, vidéo 025)** : un mot mal prononcé lui coûte des crédits.
+  Whisper seul ne suffit pas (il devine le bon mot : « appuies » dit « appu-ia » était passé). Toujours faire :
+  1. `scripts/phonemes.py` (modèle `Cnam-LMSSC/wav2vec2-french-phonemizer`, Hugging Face) : lire **tous** les sons, un par un ;
+  2. `scripts/controle_voix.py` avec `deepdml/faster-whisper-large-v3-turbo-ct2` : phrases isolées comparées au script ;
+  3. l'intonation : une question monte, une affirmation descend, « Faux ! » n'est pas plat ;
+  4. refaire le contrôle des sons **sur le mixage final** (voix + bruitages) et regarder chaque plan avant d'envoyer.
+  - Mots que la voix rate, à éviter dans les scripts : « tu appuies », « se bloquent », « finissent » (verbes en -ent) → tourner autrement.
+  - Jamais de bruitage fort sur un mot ; les bruitages baissent de 6 dB sous la voix.
+- **Intonation naturelle, liée à l'action** : `scripts/voix_blocs.py` génère par blocs enchaînés, chacun avec son ton :
+  situation tendue (stabilité 0,40, style 0,15), erreurs (0,42 / 0,12), gestes calmes et rassurants (0,50 / 0,05), fin (0,48 / 0,08).
+  Un mot raté = régénérer seulement son passage. Ces réglages remplacent stabilité 0,35 / style 0,4 (jeu exagéré, mots avalés).
 - **Pas de tests ni d'essais envoyés** : à chaque lien WeTransfer, écrire l'histoire, générer directement la voix off
   avec Maxime, vérifier la prononciation (Whisper), monter et envoyer la vidéo finale. Viser une seule génération
   par vidéo (script à la bonne longueur) ; si un mot est mal prononcé, régénérer seulement la phrase concernée.
 - **Voix off : ElevenLabs, voix « Maxime »** (`5Qfm4RqcAer0xoyWtoHC`, voix française de la bibliothèque), choisie par
   l'utilisateur, qui a pris l'abonnement Starter (les voix de la bibliothèque marchent donc par l'API).
-  Réglages fixes pour avoir la même voix à chaque vidéo : `eleven_multilingual_v2`, **réglages « dynamiques »** :
-  stabilité 0,35, similarité 0,85, style 0,4, speaker boost (l'utilisateur veut de l'intonation, pas une lecture plate),
+  Réglages : `eleven_multilingual_v2`, similarité 0,85, speaker boost, stabilité et style selon le bloc (voir ci-dessus),
   `language_code: fr`, sortie `mp3_44100_128` (le 192 kb/s demande l'offre Creator). Jamais le mode v3 « Creative ».
   Clé dans `ELEVENLABS_API_KEY` (jamais dans le dépôt). **Ne jamais retoucher la voix** (ni accélérer, ni ralentir,
   ni couper les silences) : si c'est trop long ou trop court, **ajuster le script** et régénérer.
