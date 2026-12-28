@@ -87,6 +87,9 @@ L'utilisateur veut **toujours le rendu final dans la meilleure qualité possible
 - **Bruitages plus discrets que dans l'exemple** (environ −36 LUFS sous une voix à −20 LUFS).
 - Outils : `scripts/3d-conduite/lib.py` (décors, voiture, camion, mannequin, habitacle ; `pip install bpy`),
   `plans_pneu.py` (un plan = une fonction), `bruitages_pneu.py`, `scripts/mots_script.py` (sous-titres au mot près).
+- Style validé par l'utilisateur (« c'était top ») : le garder tel quel et changer seulement de sujet.
+- Autres décors : `montagne()` (col en descente, voie de détresse) et `plans_freins.py` (vidéo 025) ; habillage
+  réutilisable `src/videos/_shared/conduite.tsx`. Script : ~1 300 caractères / 230 mots pour 62 s.
 - Fichiers 3D à retélécharger dans `$ASSETS` : `CarConcept.glb` (Khronos glTF Sample Assets), `sky.hdr`
   (Poly Haven, kloofendal_48d), `asphalt_diff.jpg` et `asphalt_disp.jpg` (Poly Haven, asphalt_02).
 - Rendu Cycles 720×1280, 4 échantillons + débruitage : ~5 s/image, **un seul processus à la fois** (deux = plus lent),

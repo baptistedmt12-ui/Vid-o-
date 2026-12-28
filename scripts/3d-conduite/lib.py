@@ -156,10 +156,13 @@ def merge_boxes(items, m, name='boites'):
     return mesh(name, v, f, m)
 
 # ---------- monde ----------
-def sky(strength=1., rot=0.):
+UP = Vector((0, 0, 1))     # verticale réelle : inclinée quand la route est en pente (voir montagne)
+PENTE = 0.
+def sky(strength=1., rot=0., pente=0.):
+    global UP, PENTE; PENTE = pente; UP = Vector((0, math.sin(R(pente)), math.cos(R(pente))))
     sc = bpy.context.scene; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; N, L = w.node_tree.nodes, w.node_tree.links
     e = N.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(A+'/sky.hdr'); mp = N.new('ShaderNodeMapping'); tc = N.new('ShaderNodeTexCoord')
-    mp.inputs['Rotation'].default_value[2] = rot; L.new(tc.outputs['Generated'], mp.inputs[0]); L.new(mp.outputs[0], e.inputs[0]); L.new(e.outputs[0], N['Background'].inputs[0]); N['Background'].inputs[1].default_value = strength
+    mp.inputs['Rotation'].default_value = (R(pente), 0, rot); L.new(tc.outputs['Generated'], mp.inputs[0]); L.new(mp.outputs[0], e.inputs[0]); L.new(e.outputs[0], N['Background'].inputs[0]); N['Background'].inputs[1].default_value = strength
 def studio(col=(.012, .013, .018), s=1.):
     sc = bpy.context.scene; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (*col, 1); w.node_tree.nodes['Background'].inputs[1].default_value = s
 def area(loc, target, power, size=1., col=(1, 1, 1), sy=None):
@@ -182,6 +185,89 @@ def tree_mesh(seed, mats):
             f += [(b, b+1, b+4), (b+1, b+2, b+4), (b+2, b+3, b+4), (b+3, b, b+4)]; mi += [rnd.choice((1, 1, 2))]*4
         z += .3+.12*r0
     me = bpy.data.meshes.new('arbre'); me.from_pydata(v, [], f); [me.materials.append(m) for m in mats]; me.polygons.foreach_set('material_index', mi); me.update(); return me
+
+def asphalt(hz=900):
+    m = mat('asphalte', (.1, .1, .1), .85); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N['Principled BSDF']; b.inputs['Specular IOR Level'].default_value = .3
+    g = N.new('ShaderNodeNewGeometry'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.33,)*3; L.new(g.outputs['Position'], mp.inputs[0])
+    im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(A+'/asphalt_diff.jpg'); L.new(mp.outputs[0], im.inputs[0]); L.new(im.outputs[0], b.inputs['Base Color'])
+    bi = N.new('ShaderNodeTexImage'); bi.image = bpy.data.images.load(A+'/asphalt_disp.jpg'); bi.image.colorspace_settings.name = 'Non-Color'; L.new(mp.outputs[0], bi.inputs[0]); bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .5; bp.inputs['Distance'].default_value = .02; L.new(bi.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal'])
+    add_haze(m, hz); return m
+def panneau(loc, kind, parent=None, s=1.):
+    """panneau face à +Y (lu par la voiture qui descend) : 'pente' ou 'detresse'"""
+    e = empty('panneau', parent, loc); e.scale = (s,)*3; al = mat('mat', (.5, .5, .52), .4, .8); wh = mat('blanc', (.85, .85, .85), .4); rd = mat('rougep', (.75, .01, .01), .4); bk = mat('noirp', (.01, .01, .01), .5); bl = mat('bleu', (.01, .09, .5), .4); F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; Z = (R(90), 0, R(180))
+    limb((0, 0, 0), (0, 0, 2.6 if kind == 'pente' else 1.6), .04, .04, al, e)
+    if kind == 'pente':
+        for k, (q, m, y) in enumerate(((.62, rd, .05), (.47, wh, .06))):
+            v = [(q*math.sin(R(a)), y, 2.45+q*math.cos(R(a))) for a in(0, 120, 240)]; mesh('tri', v+[(x, y-.012, z) for x, _, z in v], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], m, e)
+        text('10%', .25, bk, e, (0, .068, 2.38), Z, .002, F)
+    else:
+        box((1.75, .05, 2.05), wh, e, (0, 0, 2.6), .02); box((1.65, .05, 1.95), bl, e, (0, .012, 2.6), .02)
+        text('VOIE DE', .27, wh, e, (0, .045, 3.33), Z, .003, F); text('DÉTRESSE', .27, wh, e, (0, .045, 3.02), Z, .003, F)
+        box((.17, .02, 1.05), wh, e, (.35, .045, 2.25), .002); box((.17, .02, .62), wh, e, (.13, .045, 2.33), .002, (0, R(-48), 0))
+        merge_boxes([(0, 0, 0, .001, .001, .001)], wh); it = [[], []]
+        for i in range(3):
+            for j in range(4): it[(i+j) % 2].append((-.18-i*.17, .05, 2.75-j*.17+.02, .17, .02, .17))
+        for a, m in zip(it, (rd, wh)): merge_boxes(a, m).parent = e
+    return e
+def sommets(seed=1, mo=None):
+    """chaînes de sommets enneigés à l'horizon"""
+    ro = noise_mat('mont', (.1, .1, .09), (.26, .25, .23), .03, 1, 0, 8); add_haze(ro, 4200); sn = mat('neige', (.86, .89, .94), .8); set_emit(sn, (.8, .88, 1), .42); add_haze(sn, 6500); me_v, fr, fs = [], [], []
+    def chaine(p, d, n_, L, H, sd):
+        """chaîne de sommets enneigés le long de p + d"""
+        rr = random.Random(sd); b = len(me_v); R_ = 7; nx, ny = -d[1], d[0]
+        for i in range(n_):
+            h = H*(.55+.3*abs(math.sin(i*.9+sd))+.3*abs(math.sin(i*2.1+sd))+rr.uniform(-.08, .12))
+            for j in range(R_): k = j/(R_-1); q = (k-1)*L*.9; me_v.append((p[0]+d[0]*i*L/3+nx*q+rr.uniform(-.05, .05)*L, p[1]+d[1]*i*L/3+ny*q+rr.uniform(-.05, .05)*L, -95+h*k**1.25*(1+rr.uniform(-.13, .13)*(0 < j < R_-1))))
+        for i in range(n_-1):
+            for j in range(R_-1):
+                f = (b+i*R_+j, b+i*R_+R_+j, b+i*R_+R_+j+1, b+i*R_+j+1); z = sum(me_v[a][2] for a in f)/4; (fs if z > 62+rr.uniform(-22, 22) else fr).append(f)
+    chaine((-900, -1050), (1, 0), 26, 230, 330, seed+1); chaine((620, -1100), (0, 1), 22, 210, 300, seed+7) if mo else chaine((1000, 620), (-1, 0), 28, 230, 420, seed+7)
+    me = bpy.data.meshes.new('monts'); me.from_pydata(me_v, [], fr+fs); me.materials.append(ro); me.materials.append(sn); me.polygons.foreach_set('material_index', [0]*len(fr)+[1]*len(fs)); me.update(); q = link(bpy.data.objects.new('monts', me)); q.parent = mo; return q
+def montagne(y0=-620, y1=130, seed=1, voie=None, pente=8., trees=True):
+    """route de col en descente vers -Y : paroi rocheuse à droite, glissière et vide à gauche. Le repère reste celui de la route ;
+    c'est le reste du monde (ciel, arbres, sommets) qui est incliné. voie = y d'entrée de la voie de détresse (lit de graviers à droite)"""
+    rnd = random.Random(seed); hz = 900; sky(1., 0., pente); m = asphalt(hz); tilt = R(-pente)
+    mesh('route', [(-2.7, y0, 0), (6.3, y0, 0), (6.3, y1, 0), (-2.7, y1, 0)], [(0, 1, 2, 3)], m); w = noise_mat('peinture', (.82, .82, .8), (.6, .6, .58), 9, .6, 0); add_haze(w, hz)
+    it = [(1.75, y, .004, .13, 3, .004) for y in np.arange(y0, y1, 6)]+[(5.35, (y0+y1)/2, .004, .15, y1-y0, .004)]
+    it += [(-1.85, y, .004, .15, 3, .004) for y in np.arange(y0, y1, 6)] if voie is not None else [(-1.85, (y0+y1)/2, .004, .15, y1-y0, .004)]; merge_boxes(it, w, 'marquage')
+    st = noise_mat('acier', (.42, .44, .46), (.6, .62, .64), 3, .42, 0); st.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = .75; add_haze(st, hz)
+    prof = [(0, .84), (.03, .83), (.085, .77), (.085, .72), (.02, .66), (.02, .62), (.085, .56), (.085, .51), (.03, .45), (0, .44)]
+    extrude_profile([(6.05-a, c) for a, c in prof], y0, y1, st, smooth=True); extrude_profile([(6.056-a, c) for a, c in prof], y0, y1, st, smooth=True); merge_boxes([(6.14, y, .4, .1, .06, .84) for y in np.arange(y0, y1, 4)], st, 'poteaux')
+    rk = noise_mat('roche', (.10, .088, .075), (.29, .25, .205), .55, 1, 1, 10, haze=hz); gr = noise_mat('herbe', (.075, .115, .025), (.17, .19, .055), .35, 1, .6, 9, haze=hz)
+    def ouv(y):   # recul de la paroi au droit de la voie de détresse
+        return 0. if voie is None else 8.2*ease((voie+34-y)/26)*(1-ease((voie-150-y)/30))
+    ys = np.arange(y0, y1+1, 2.5); prf = [(-2.6, -.02), (-3.0, -.1), (-3.5, .5), (-4.1, 2.2), (-4.6, 4.2), (-5.6, 6.2), (-6.0, 8.6), (-7.4, 10.8), (-9.5, 12.5)]; v = []
+    N_ = lambda a, b, k: math.sin(a*.31+k)+.6*math.sin(a*.83+b*1.3+k*2)+.5*math.sin(a*.17-b)
+    for y in ys:
+        o = ouv(y)
+        for i, (x, z) in enumerate(prf):
+            k = 0 if i < 2 else 1; v.append((x-o+k*(.55*N_(y, i, seed)-.3+rnd.uniform(-.35, .35))*min(1, i/4), float(y)+k*rnd.uniform(-.7, .7), z*(1+k*.18*N_(y*.6, i, seed+3))))
+    n = len(prf); mesh('paroi', v, [(j*n+i, j*n+i+1, j*n+n+i+1, j*n+n+i) for j in range(len(ys)-1) for i in range(n-1)], rk, smooth=False)
+    Hh = lambda x, y: 12+(-9.5-x)*.55+2*math.sin(y*.05+x*.1)
+    ya = np.arange(y0, y1+1, 10)
+    def grid(xs, H, m_, fl=False): v = [(x-(ouv(y) if x < -5 else 0), float(y), H(x, y)+rnd.uniform(-.2, .2)) for x in xs for y in ya]; q = len(ya); return mesh('terrain', v, [(i*q+j, (i+1)*q+j, (i+1)*q+j+1, i*q+j+1) for i in range(len(xs)-1) for j in range(q-1)], m_, smooth=True)
+    grid([-9.2, -13, -20, -32, -50, -80], Hh, gr); Hb = lambda x, y: -.05-max(0, x-6.6)*1.05*(1+.15*math.sin(y*.03+x*.05))
+    grid([6.25, 6.7, 8, 11, 16, 24, 36, 55, 80], Hb, gr)
+    mo = empty('monde'); mo.rotation_euler = (tilt, 0, 0); far = noise_mat('fond', (.05, .085, .025), (.12, .14, .05), .02, 1, 0, 8, haze=2600)
+    mesh('vallee', [(-1500, -2200, -95), (1500, -2200, -95), (1500, 400, -95), (-1500, 400, -95)], [(0, 1, 2, 3)], far, mo)
+    sommets(seed, mo)
+    # balises de virage blanches et rouges
+    wp = mat('balise', (.85, .85, .85), .5); rp = mat('baliser', (.75, .02, .01), .4, emit=.2); merge_boxes([(5.72, y, .5, .1, .1, 1.) for y in np.arange(y0, y1, 24)], wp); merge_boxes([(5.72, y, .82, .108, .108, .16) for y in np.arange(y0, y1, 24)], rp)
+    if trees:
+        tm = [mat('tronc', (.09, .055, .03), .9), noise_mat('sapin1', (.018, .05, .012), (.05, .1, .025), 2, .9, 0, haze=hz), noise_mat('sapin2', (.03, .075, .015), (.075, .13, .03), 2, .9, 0, haze=hz)]; ms_ = [tree_mesh(k, tm) for k in range(5)]
+        for i in range(330):
+            y = rnd.uniform(y0, y1); g = rnd.random() < .45; x = -(10.5+rnd.random()**1.5*40) if g else 9.5+rnd.random()**1.3*60
+            o = link(bpy.data.objects.new('arbre', rnd.choice(ms_))); k = rnd.uniform(.6, 1.2); o.location = (x-(ouv(y) if g else 0), y, (Hh if g else Hb)(x, y)-.3); o.scale = (k,)*3; o.rotation_euler = (tilt, 0, rnd.random()*6)
+    if voie is not None:
+        gv = noise_mat('gravier', (.3, .25, .18), (.62, .55, .43), 14, 1, 1., 4); a, b = voie-14, voie-135; xa, xb = -9.3, -2.75; X = np.arange(xa, xb+.01, .25); Y = np.arange(b, a+.01, .4); H = lambda x, y: .10+.05*math.sin(x*7+math.sin(y*.7))+rnd.uniform(-.035, .035); v = [(float(x), float(y), H(x, y)) for x in X for y in Y]; q = len(Y)
+        mesh('gravier', v, [(i*q+j, i*q+q+j, i*q+q+j+1, i*q+j+1) for i in range(len(X)-1) for j in range(q-1)], gv, smooth=True); mesh('entree', [(-10.6, voie-150, -.02), (-2.6, voie-150, -.02), (-2.6, voie+32, -.02), (-10.6, voie+32, -.02)], [(0, 1, 2, 3)], m)
+        it = [[], []]
+        for i in range(6):
+            for j in range(12): it[(i+j) % 2].append((-3.35-i*1.08, voie-13+j*1.1, .006, 1.08, 1.1, .006))
+        dr = mat('damierr', (.72, .015, .01), .6); dw = mat('damierb', (.82, .82, .8), .6); merge_boxes(it[0], dr); merge_boxes(it[1], dw); pr, pw = [], []
+        for y in np.arange(voie-130, voie-13, 6):
+            for x in(-9.6, -2.72): pr += [(x, y, .2, .13, .13, .4), (x, y, .8, .13, .13, .2)]; pw += [(x, y, .55, .13, .13, .3), (x, y, 1., .13, .13, .2)]
+        merge_boxes(pr, dr); merge_boxes(pw, dw)
 
 LANES = (0., 3.5, 7.)
 def highway(y0=-700, y1=160, sos_y=None, seed=1, trees=True):
@@ -439,13 +525,15 @@ class Cockpit:
     def update(s, ang=0., speed=130):
         s.w.rotation_euler = (0, R(ang), 0); s.spd.data.body = str(int(speed)); s.ned[0].rotation_euler = (0, 0, R(225-speed*1.5)); s.ned[1].rotation_euler = (0, 0, R(225-speed*1.1))
 # ---------- caméra, particules, rendu ----------
+def vise(d):
+    d = d.normalized(); x = d.cross(UP).normalized(); y = x.cross(d); return Matrix((x, y, -d)).transposed().to_4x4()
 class Cam:
     def __init__(s, lens=32):
         c = bpy.data.cameras.new('c'); c.lens = lens; c.clip_start = .01; c.clip_end = 3000; c.sensor_fit = 'VERTICAL'; c.sensor_height = 36; s.o = link(bpy.data.objects.new('c', c)); bpy.context.scene.camera = s.o; s.d = c
     def at(s, p, t, roll=0, shake=0., f=0, lens=None):
         p, t = Vector(p), Vector(t)
         if shake: p = p+Vector([shake*(math.sin(f*a+b)+.6*math.sin(f*a*2.3+b)) for a, b in((1.1, 0), (1.37, 2), (1.73, 4))])
-        s.o.matrix_world = Matrix.Translation(p) @ (t-p).to_track_quat('-Z', 'Y').to_matrix().to_4x4() @ Matrix.Rotation(R(roll), 4, 'Z')
+        s.o.matrix_world = Matrix.Translation(p) @ vise(t-p) @ Matrix.Rotation(R(roll), 4, 'Z')
         if lens: s.d.lens = lens
     def dof(s, dist, f=2.8): s.d.dof.use_dof = True; s.d.dof.focus_distance = dist; s.d.dof.aperture_fstop = f
 class Puffs:
