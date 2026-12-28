@@ -63,11 +63,11 @@ def levier(prog, view, rel=None):
     return up
 def p07(): return levier(lambda t: (3+37*ramp(t, 2.1, 2.28)+1.5*math.sin(t*60)*(2.28 < t < 2.7), .012*math.exp(-abs(t-2.25)*7)*(t > 2.1)), lambda t: ((lerp(-.34, -.30, ease(t/3.1)), lerp(.50, .38, ease(t/3.1)), lerp(.40, .30, ease(t/3.1))), (.0, -.05, .07)))
 def p17(): return levier(lambda t: (3+21*ramp(t, .55, 2.1), 0), lambda t: ((lerp(-.42, -.36, ease(t/2.3)), lerp(.22, .10, ease(t/2.3)), lerp(.30, .24, ease(t/2.3))), (.0, -.08, .07)))
-def vitesses(prog, view):
+def vitesses(prog, view, bras=(.35, .55, .5)):
     """levier de vitesses et grille en H ; prog(t) → (rapport affiché, x, y) avec x/y dans la grille (-1..1)"""
     al, rd = console(); F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; box((.2, .26, .006), mat('plq', (.012, .012, .014), .25, coat=.8), None, (0, 0, .003), .003); g = mat('rail', (.35, .35, .37), .4); it = [(0, 0, .0075, .104, .005, .002)]+[(x, 0, .0075, .005, .11, .002) for x in(-.05, 0, .05)]; merge_boxes(it, g); lt = {}
     for n, x, y in(('1', 1, -1), ('3', 0, -1), ('5', -1, -1), ('2', 1, 1), ('4', 0, 1), ('R', -1, 1), ('N', 1.62, 0)): m = mat('n'+n, (.8, .85, .9), .5, emit=.5); lt[n] = m; text(n, .034, m, None, (x*.05, y*.079, .008), (0, 0, R(180)), .0006, F)
-    p = empty('lev', None, (0, 0, -.10)); limb((0, 0, .08), (0, 0, .235), .008, .007, al, p); cyl(.034, .06, mat('souf', (.02, .02, .022), .7), p, (0, 0, .125), r2=.012, bevel=.004); ball(.027, mat('pom', (.02, .02, .022), .25, coat=.8), p, (0, 0, .25), (1, 1, 1.1)); h = hand('grip', p, -1, (.35, .55, .5)); h.location = (0, .004, .262); cam = Cam(36)
+    p = empty('lev', None, (0, 0, -.10)); limb((0, 0, .08), (0, 0, .235), .008, .007, al, p); cyl(.034, .06, mat('souf', (.02, .02, .022), .7), p, (0, 0, .125), r2=.012, bevel=.004); ball(.027, mat('pom', (.02, .02, .022), .25, coat=.8), p, (0, 0, .25), (1, 1, 1.1)); h = hand('grip', p, -1, bras); h.location = (0, .004, .262); cam = Cam(36)
     def up(t, f):
         n, x, y = prog(t); p.rotation_euler = (R(-y*17), R(x*14), 0)
         for k, m in lt.items(): on = k == n; set_emit(m, ((1, .06, .03) if n == 'N' else (.05, 1, .25)) if on else (.8, .85, .9), 3 if on else .35)
@@ -81,7 +81,7 @@ def p15():
     def g(t):   # 4 → 3 → 2, calé sur « rétrograde » puis « une vitesse à la fois »
         if t < 1.2: return ('4' if t < .82 else '3', 0, 1-2*ramp(t, .62, .92))
         a, b = ramp(t, 1.55, 1.72), ramp(t, 1.7, 1.95); return ('3' if t < 1.85 else '2', a, -1+a+b)
-    return vitesses(g, VV(2.6))
+    return vitesses(g, VV(2.6), (-.25, .9, .02))   # avant-bras bas : sinon il traverse la caméra en 3e
 
 def p08():
     col(seed=4); c = Car(); tf = traffic([(WHITE, 3.5, -52, -12)]); cam = Cam(27); Y = lambda t: -(22*t-2.9*t*t); X = lambda t: 1.6*ramp(t, .3, 2.2)-.2; Z = lambda t: ramp(t, .1, 2.5, 0, 188)
