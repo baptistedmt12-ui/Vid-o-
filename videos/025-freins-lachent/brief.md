@@ -1,6 +1,6 @@
 # Vidéo 025 — « Tes freins lâchent en descente, tu fais quoi ? »
 
-- **Statut :** 🎬 En cours (rendu 3D)
+- **Statut :** 🔍 Relecture
 - **Format :** 9:16 (1080×1920, 30 i/s)
 - **Durée :** 63 s
 - **Plateforme :** TikTok

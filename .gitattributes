@@ -1,2 +1,3 @@
 videos/023-nettoyage-moto/export/023-v1.mp4 filter=lfs diff=lfs merge=lfs -text
 videos/024-pneu-eclate/export/024-v1.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/025-freins-lachent/export/025-v1.mp4 filter=lfs diff=lfs merge=lfs -text
